@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this corpus, please cite it using the metadata below."
+type: dataset
+title: "FAME corpus: OpenMRS and OpenELIS artefacts for trustworthy model construction under uncertainty"
+version: corpus-poc-v1
+authors:
+  - family-names: Ocansey
+    given-names: Joshua Tetteh
+    affiliation: Western Norway University of Applied Sciences
+    orcid: 0000-0002-9830-3477
+repository-code: "https://github.com/joshocan/fame-corpus"
+doi: 10.5281/zenodo.XXXXXXX        # update the XXXXX after the first Zenodo release (concept DOI)
+license:
+  - MIT          # tools/ and documentation written for this repository
+  - MPL-2.0      # OpenMRS and OpenELIS files (see NOTICE.md)
+  - CC0-1.0      # FHIR R4 files (once added)
+keywords:
+  - model-driven engineering
+  - semantic interoperability
+  - provenance
+  - OpenMRS
+  - OpenELIS
+  - FHIR
+abstract: >-
+  Planned versioned, provenance-tracked artefacts (API documentation, schemas, manuals, requirements) from
+  OpenMRS and OpenELIS Global, selected for the lab order-to-result workflow and normalised for
+  LLM-assisted model construction in the FAME framework. Every file will be pinned to an upstream commit
+  and identified by its sha256 hash. Held-out artefacts and reference correspondences are planned for a
+  separate repository and will be listed in the manifest by name and hash only.

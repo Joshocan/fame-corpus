@@ -1,0 +1,8 @@
+# Sparse checkouts made by tools/fetch_corpus.py: regenerated on demand, never committed
+corpus/_sources/
+# The closed repository is cloned here; it must never be committed to the public repository
+corpus/heldout/
+# Python
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,2 @@
+# Keep every corpus file byte-for-byte: no line-ending conversion, or the sha256 hashes break
+corpus/** -text
