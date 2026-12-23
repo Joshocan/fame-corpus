@@ -1,0 +1,24 @@
+name: corpus-check
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - name: No held-out file is tracked in the public repository
+        run: |
+          if git ls-files corpus/heldout | grep -q .; then
+            echo "Held-out files are tracked in the public repository:"; git ls-files corpus/heldout; exit 1
+          fi
+      - name: Leakage, integrity and citation checks
+        run: python3 tools/check_corpus.py corpus
+      - name: NOTICE.md is up to date
+        run: |
+          python3 tools/make_notice.py corpus NOTICE.check.md
+          diff -u NOTICE.md NOTICE.check.md
