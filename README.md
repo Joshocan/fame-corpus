@@ -4,7 +4,7 @@ Versioned, provenance-tracked artefacts for trustworthy model construction under
 
 The planned corpus covers the **laboratory order-to-result workflow** in two open-source health information systems: **OpenMRS** (electronic health record) and **OpenELIS Global** (laboratory information system). It is intended to be the development corpus of the proof of concept. A third system, OpenEMR, is planned for a separate evaluation version once the prototype is frozen.
 
-> **Build status:** repository foundation is being set up. Corpus inputs and generated manifests have not yet been added.
+> **Build status:** healthcare inputs are catalogued and checked in. The multi-domain build command is available; library remains an empty planned catalogue until that domain is scoped.
 
 ## Versions
 
@@ -23,31 +23,29 @@ metamodel/      core.ecore used to validate the public corpus XMI
 docs/           RUNBOOK.md (selection and preparation), SELECTION_LOG.md (decision history),
                 BUILD_PHASES.md, selection/ (per-corpus inclusion and exclusion rationale)
 corpus/
-  manifest.csv          every file: upstream repository, pinned commit, sha256, licence, citation fields
-  index-manifest.csv    every file the pipeline may read, with its citation fields
-  corpus-poc-v1.xmi     the corpus as an EMF model (ArtefactCorpus, one SourceArtefact per file)
-  input-raw/<system>/   upstream files, unchanged
-  input/<system>/       the same files, converted in format only: what the pipeline reads
-  input-meta/           metadata for people, not the pipeline
+  catalog/<domain>.yaml                 selected artefacts, pinned sources and build rules
+  manifest.csv                          aggregate provenance register, including held-out hashes
+  domains/<domain>/manifest.csv         domain source register
+  domains/<domain>/index-manifest.csv   allowlist of files the pipeline may read
+  domains/<domain>/corpus-poc-v1.xmi    domain corpus as an EMF model
+  domains/<domain>/input-raw/<system>/  source snapshots
+  domains/<domain>/input/<system>/      normalised pipeline inputs
+  domains/<domain>/input-meta/          curation metadata, not pipeline input
   licences/             each upstream repository's licence file
 NOTICE.md       origin and licence of every third-party file
 ```
 
 ## Rebuild
 
-Once the corpus build scripts are added:
+Rebuild the configured healthcare corpus from snapshots already present locally:
 
 ```bash
-pip install -r tools/requirements.txt            # and install pandoc
-python3 tools/fetch_corpus.py corpus             # fetch at the pinned commits
-python3 tools/extract_corpus.py corpus           # normalise and write the citation register
-python3 tools/check_corpus.py corpus             # leakage, integrity and citation checks
-python3 tools/make_corpus_xmi.py corpus --nsuri 'http://fame/core/2.0' --prefix famecore --input-only
-python3 tools/validate_corpus_xmi.py corpus --ecore metamodel/core.ecore
+pip install -r tools/requirements.txt  # and install pandoc
+python3 tools/build_corpus.py corpus --domain healthcare --no-fetch
 python3 tools/make_notice.py corpus NOTICE.md
 ```
 
-Rebuilding is intended to give the same files and hashes, because every source is pinned to a commit.
+Omit `--no-fetch` to fetch Git sources at the exact commits in the catalogue. Manual snapshots must be downloaded or dumped separately and match their catalogue hashes. The framework selects a domain using its per-domain `index-manifest.csv` and `input/` directory.
 
 ## Rules
 

@@ -32,7 +32,7 @@ Wiki snapshots and other held-out pages in the runbook belong in the private rep
 
 ## Phase 5 — Normalize and validate the corpus
 
-Run extraction to produce `corpus/input/` and `corpus/index-manifest.csv`. The runbook specifies the allowed transformations: split selected OpenELIS manual parts, filter OpenMRS Liquibase changeSets to the chosen lab tables, convert HTML to Markdown, and copy other content unchanged.
+Run extraction to produce `corpus/domains/healthcare/input/` and `corpus/domains/healthcare/index-manifest.csv`. The runbook specifies the allowed transformations: split selected OpenELIS manual parts, filter OpenMRS Liquibase changeSets to the chosen lab tables, convert HTML to Markdown, and copy other content unchanged. The Phase 7 builder now orchestrates this step from the healthcare YAML catalogue.
 
 Run `check_corpus.py`. Decide every partner-system mention, label versions and page status, and update `docs/SELECTION_LOG.md`. For the full OpenELIS schema, identify lab-loop-relevant tables for analysis without filtering the retained source dump. Decide whether the O3 Lab App and optional configuration schemas are in scope. Keep version relations in the extraction script aligned with the selection log.
 
@@ -40,23 +40,55 @@ Run `check_corpus.py`. Decide every partner-system mention, label versions and p
 
 ## Phase 6 — Generate and validate the corpus model
 
-Use `metamodel/core.ecore` and its `nsURI` (`http://fame/core/2.0`) to generate `corpus-poc-v1.xmi` from `index-manifest.csv`. Validate the root and every `SourceArtefact` against that Ecore. Generate and validate held-out XMI only when the private repository work resumes; its `sourceCode` kind requires the evaluation-only metamodel extension.
+Use `metamodel/core.ecore` and its `nsURI` (`http://fame/core/2.0`) to generate `corpus/domains/healthcare/corpus-poc-v1.xmi` from `corpus/domains/healthcare/index-manifest.csv`. Validate the root and every `SourceArtefact` against that Ecore. Generate and validate held-out XMI only when the private repository work resumes; its `sourceCode` kind requires the evaluation-only metamodel extension.
 
 Spot-check citations and locators against both the upstream sources and normalized files, using headings, Liquibase changeSet IDs, JSON pointers, or line ranges only for unchanged content as specified by R6.
 
 **Ready when:** the input corpus model loads with the project metamodel, all artefact IDs and version links match `index-manifest.csv`, and locator spot checks resolve correctly. The input XMI has been generated and structurally validated; locator spot checks remain to be done alongside correspondence work.
 
-## Phase 7 — Build and inspect the FAME retrieval index
+## Phase 7 — Automate a domain-aware corpus build and hand it to the framework
 
-Build the index only from `corpus/index-manifest.csv`. Chunk each file by its structure and retain its artefact ID and stable locator. Skip FHIR JSON narrative text as specified in the runbook. Check that every index row has the expected source chunks and that no held-out path or content is included.
+Create a YAML source catalogue with a top-level `domain` and per-artefact fields for ID, system, role, kind, coverage, source URI, pinned revision, licence, expected hash, and normalization rule. Start with `healthcare`; adding `library` should mean adding another domain catalogue and its artefacts, not changing healthcare-specific build code. Human selection and licensing decisions must be explicit in the catalogue or selection records; the builder must stop when required decisions are unresolved.
 
-**Ready when:** chunk counts are reconciled, every chunk has provenance and a stable locator, and no private artefact is readable by the pipeline.
+The framework selects the domain. Keep each domain's catalogue, raw files, normalized files, and index manifest separate; the framework points at the selected domain's index manifest and input directory. A combined manifest can be generated only when a multi-domain framework run needs one. The current core Ecore 2.0 therefore needs no `domain` feature for this setup: each generated XMI represents the selected domain's artefacts.
+
+```text
+corpus/
+  catalog/
+    healthcare.yaml
+    library.yaml
+  domains/
+    healthcare/
+      manifest.csv
+      index-manifest.csv
+      input-raw/<system>/
+      input/<system>/
+    library/                    created when its catalogue has artefacts
+      manifest.csv
+      index-manifest.csv
+      input-raw/<system>/
+      input/<system>/
+  manifest.csv                 aggregate provenance register
+  heldout/                     private/local evaluation material; never indexed
+```
+
+`tools/build_corpus.py` reads the YAML catalogue, verifies or fetches pinned Git snapshots, checks local/manual snapshots against recorded hashes, writes the domain and aggregate manifests, normalises inputs, checks the corpus, and generates and validates domain XMI. Run one selected domain with `python3 tools/build_corpus.py corpus --domain healthcare`; use `--no-fetch` to rebuild from already-present raw files. The planned library catalogue is an empty template until its artefacts and scope are selected. OpenELIS schema dumps and other manual downloads still need to be captured and hash-pinned in the catalogue before a build can reproduce them.
+
+Keep chunking, embeddings, and retrieval-index construction in the FAME pipeline repository. Add this repository to the framework as a Git submodule pinned to a reviewed corpus tag or commit. Have the framework's domain setting select `corpus/domains/<domain>/index-manifest.csv` and normalized files under `corpus/domains/<domain>/input/`. Verify that its existing chunking preserves artefact IDs and locators and cannot read held-out content.
+
+**Ready when:** the healthcare build is reproducible from its catalogue, a second domain can be added without healthcare-specific code changes, and the framework consumes a pinned corpus revision with provenance intact.
 
 ## Phase 8 — Freeze and release the development corpus
 
 Commit the public corpus without `corpus/_sources/` or tracked `corpus/heldout/` content, run CI, protect `main`, and freeze the version as `corpus-poc-v1`. The complete guide’s release procedure also requires the private held-out corpus to be committed and archived separately. Publish the public GitHub release, register its Zenodo DOI in the citation metadata and README, and preserve the exact released files.
 
 **Ready when:** CI passes, the corpus version is immutable, the public DOI is recorded, and the held-out deposit is safely sealed in the private repository. Until the private repository is established, this phase is not a complete release.
+
+## Automation boundary
+
+Pinned downloads, hashes, manifest generation, deterministic normalization, corpus checks, XMI generation, and XMI validation can run as scripts. A single build command can orchestrate these steps and report failures. Sources that require a live service or a database can also be scripted when access and credentials are available; for example, the OpenELIS schema dump can be wrapped around a version-pinned Docker Compose database. The YAML catalogue describes configured decisions; it does not invent selection rationale or resolve licence exceptions.
+
+Human decisions remain necessary for selecting artefacts, deciding scope, documenting inclusion and exclusion rationales, resolving licence exceptions, judging partner-system mentions, and reviewing whether extracted evidence supports a correspondence. Automation can flag these items and enforce that decisions are recorded, but cannot supply research justification on its own.
 
 ## Deferred evaluation phases
 
