@@ -4,7 +4,7 @@ These records explain why files are included in the FAME development corpus, wha
 
 ## Candidate boundary
 
-The records cover the candidate inventories named in `docs/RUNBOOK.md` and the explicit exclusions recorded there. They are **not a claim that every file in the upstream repositories has been examined**. If additional candidates are screened, add them with a decision and reason. Use these decision labels:
+The records cover the public development-corpus candidates and their explicit exclusions. They are **not a claim that every file in the upstream repositories has been examined**. If additional candidates are screened, add them with a decision and reason. Use these decision labels:
 
 - **Selected**: included in the development corpus.
 - **Planned**: selected in the design but not yet downloaded or registered.

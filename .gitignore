@@ -2,6 +2,12 @@
 corpus/_sources/
 # The closed repository is cloned here; it must never be committed to the public repository
 corpus/heldout/
+# Local-only historical guides and inventories include held-out/evaluation artefact details.
+/FAME-Corpus-Repository-Guide.md
+/FAME-PoC-Corpus-Runbook.md
+/docs/RUNBOOK.md
+/docs/SELECTION_LOG.md
+/tools/fetch_corpus.py
 # Python
 __pycache__/
 *.pyc

@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-This shared slice is normative background for the lab order-to-result workflow in both OpenMRS and OpenELIS. It uses FHIR R4 4.0.1, the version identified by the runbook, rather than importing the entire FHIR package. The 15 artefacts are a bounded slice, not a claim to represent all of FHIR R4. Package artefacts SHR-FHIR-01 to SHR-FHIR-14 have been copied from the local 4.0.1 package, and SHR-FHIR-15 has been captured from its permanent R4 page; all 15 are registered in `corpus/manifest.csv`.
+This shared slice is normative background for the lab order-to-result workflow in both OpenMRS and OpenELIS. It uses FHIR R4 4.0.1 rather than importing the entire FHIR package. The 15 artefacts are a bounded slice, not a claim to represent all of FHIR R4. Package artefacts SHR-FHIR-01 to SHR-FHIR-14 have been copied from the local 4.0.1 package, and SHR-FHIR-15 has been captured from its permanent R4 page; all 15 are registered in the public manifest.
 
 The selection has two parts: six resource definitions for the main workflow concepts and four pairs of status ValueSet/CodeSystem definitions. One FHIR workflow page supplies higher-level context.
 

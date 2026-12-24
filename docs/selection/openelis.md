@@ -2,7 +2,7 @@
 
 ## Purpose and selection rule
 
-The OpenELIS slice represents the laboratory information system side of the laboratory order-to-result workflow. Candidates cover order receipt, sample preparation/management, result entry and validation, relevant APIs, requirements, and schema. The selected repository pins and their exact commits are recorded in `corpus/manifest.csv`.
+The OpenELIS slice represents the laboratory information system side of the laboratory order-to-result workflow. Candidates cover order receipt, sample preparation/management, result entry and validation, relevant APIs, requirements, and schema. Repository pins are in `corpus/catalog/healthcare.yaml`; exact commits and hashes are recorded in the public manifests.
 
 ## Selected candidate artefacts
 

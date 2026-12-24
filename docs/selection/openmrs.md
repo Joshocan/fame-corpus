@@ -2,7 +2,7 @@
 
 ## Purpose and selection rule
 
-The OpenMRS slice represents the EHR side of the laboratory order-to-result workflow. The candidate inventory was selected to cover orders, results, patient and encounter context, relevant data structures, and the user-facing order/test workflow. Files come from pinned repositories listed in `docs/RUNBOOK.md`; the exact resolved commits and hashes are recorded in `corpus/manifest.csv`.
+The OpenMRS slice represents the EHR side of the laboratory order-to-result workflow. The candidate inventory was selected to cover orders, results, patient and encounter context, relevant data structures, and the user-facing order/test workflow. Sources are pinned in `corpus/catalog/healthcare.yaml`; exact resolved commits and hashes are recorded in the public manifests.
 
 The inventory below describes the current design. Four files were fetched in the initial inventory but remain **pending scope decisions**; they must not be treated as final inclusions until those decisions are logged.
 
@@ -55,9 +55,9 @@ These rows were fetched by the initial inventory. If excluded, remove or reclass
 | LOINC, SNOMED CT, CIEL, and NLK terminology content | Deferred | The PoC represents bindings to code systems but does not load the terminology catalogues. This keeps the initial experiment focused on system artefacts and avoids a terminology expansion. |
 | Healthcare vocabulary layer for extensible enumerations | Deferred | The first run is intended to use base literals so separability of the domain layer can be examined. |
 | NVIDIA Auto Ontology | Excluded for now | The runbook says it reads database metadata rather than the selected documents. |
-| OpenMRS integration guides, Lab on FHIR implementation code, and Bahmni synchronization code | Held out | Their subject is integration or they contribute to the correspondence/reference answer key; they must not be supplied to construction. See the private held-out inventory. |
+| Integration and synchronization material | Excluded from the public development corpus | It describes connections between systems or belongs to evaluation evidence. Its detailed inventory is maintained privately. |
 
-Other OpenMRS repository files outside the runbook's candidate inventory are **not screened**, rather than individually rejected.
+Other OpenMRS repository files outside the current candidate inventory are **not screened**, rather than individually rejected.
 
 ## Evidence and unresolved validation
 

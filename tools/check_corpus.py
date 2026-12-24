@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Leakage and consistency checks before the corpus is frozen.
 
-Usage:  python3 check_corpus.py <domain-corpus-dir> [--global-manifest <path>]
+Usage:  python3 check_corpus.py <domain-corpus-dir> [--heldout-manifest <private-path>]
 
 1. No file the pipeline may index sits under heldout/.
 2. No indexed file is byte-identical to a held-out file.
@@ -27,13 +27,13 @@ def sha256(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def main(corpus, global_manifest=None):
+def main(corpus, heldout_manifest=None):
     ok = True
     idx = list(csv.DictReader(open(os.path.join(corpus, "index-manifest.csv"), encoding="utf-8")))
     man = list(csv.DictReader(open(os.path.join(corpus, "manifest.csv"), encoding="utf-8")))
-    global_rows = man
-    if global_manifest:
-        global_rows = list(csv.DictReader(open(global_manifest, encoding="utf-8")))
+    heldout_rows = []
+    if heldout_manifest:
+        heldout_rows = list(csv.DictReader(open(heldout_manifest, encoding="utf-8")))
 
     # 1
     bad = [i["index_file"] for i in idx if i["index_file"].startswith("heldout")]
@@ -41,7 +41,7 @@ def main(corpus, global_manifest=None):
     ok &= not bad
 
     # 2
-    held = {m["sha256"]: m["id"] for m in global_rows if m["role"] == "heldout"}
+    held = {m["sha256"]: m["id"] for m in heldout_rows if m.get("role") == "heldout"}
     clash = [(i["index_file"], held[i["sha256"]]) for i in idx if i["sha256"] in held]
     print(f"[2] indexed files identical to a held-out file: {len(clash)}")
     for c in clash:
@@ -134,6 +134,6 @@ def main(corpus, global_manifest=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("corpus", help="domain corpus directory")
-    parser.add_argument("--global-manifest", help="root manifest used to check held-out hashes")
+    parser.add_argument("--heldout-manifest", help="private manifest used to check held-out hashes")
     args = parser.parse_args()
-    main(args.corpus, args.global_manifest)
+    main(args.corpus, args.heldout_manifest)

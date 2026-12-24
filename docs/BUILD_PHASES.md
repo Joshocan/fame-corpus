@@ -10,21 +10,21 @@ Add the public README, citation metadata, MIT licence, ignore and attributes fil
 
 ## Phase 2 — Build tools and local prerequisites
 
-Add the current scripts from Appendix B of `FAME-Corpus-Repository-Guide.md` to `tools/`. Install Git, Python with `lxml`, and Pandoc. Install Docker for the OpenELIS database snapshot. Keep the scripts from Appendix A of `docs/RUNBOOK.md` as historical reference only; the repository guide says its versions supersede them.
+The public build scripts are in `tools/`. Install Git, Python dependencies from `tools/requirements.txt`, and Pandoc. Docker is needed only when regenerating the OpenELIS database snapshot. The YAML catalogue and `tools/build_corpus.py` are the current public build path.
 
 **Ready when:** all scripts are present and the local prerequisites needed for each source are available.
 
 ## Phase 3 — Pin and fetch the GitHub development sources
 
-Run the pinned fetch from the repository guide. Its baseline output is 138 fetched files: 35 input files, 102 held-out files, and one input metadata file. The runbook explains the source pins, file inventory, and why the selected files describe the lab order-to-result workflow.
+The healthcare YAML catalogue pins public development inputs. The held-out source inventory and evaluation fetch plan are kept out of this public repository. Public selection records explain why the development artefacts fit the lab order-to-result workflow.
 
-The fetch writes held-out material under `corpus/heldout/`, which is ignored by the public repository and belongs to `fame-corpus-closed`. Since that repository is deferred, do not push or stage this directory in the public repository. A full combined fetch and release is gated on a private destination being available.
+Private evaluation files and their manifest must stay in the separate private workspace; they are not part of the public build.
 
 **Ready when:** all pinned paths resolve, expected hashes are recorded, and public versus private files are separated.
 
 ## Phase 4 — Add manually retrieved public inputs
 
-Follow `docs/RUNBOOK.md` for the 15-file FHIR R4 slice, the three OpenMRS input wiki snapshots, and the full OpenELIS 3.3.0 schema-only dump. Use `docs/selection/` to document why each artefact is included and which alternatives were excluded, deferred, or remain undecided. Register each file with `register_manual.py`, record its source revision and licence, and retain the complete OpenELIS schema dump.
+The healthcare catalogue records the 15-file FHIR R4 slice, three OpenMRS input wiki snapshots, and full OpenELIS 3.3.0 schema-only dump. Use `docs/selection/` for their public inclusion rationale. Keep source revisions and licences in the catalogue and manifests.
 
 Wiki snapshots and other held-out pages in the runbook belong in the private repository and can wait. All 15 shared FHIR files, the three public OpenMRS wiki input pages, and the full OpenELIS 3.3.0 schema dump are collected and registered. The OpenMRS wiki snapshots and their API sidecars are recorded as CC-BY-4.0 under OpenMRS's published policy for original website content; the captured page bodies show no alternate licence notice, and referenced attachments are not included. The OpenELIS schema is recorded as MPL-2.0 from the pinned 3.3.0 project licence.
 
@@ -80,7 +80,7 @@ Keep chunking, embeddings, and retrieval-index construction in the FAME pipeline
 
 ## Phase 8 — Freeze and release the development corpus
 
-Commit the public corpus without `corpus/_sources/` or tracked `corpus/heldout/` content, run CI, protect `main`, and freeze the version as `corpus-poc-v1`. The complete guide’s release procedure also requires the private held-out corpus to be committed and archived separately. Publish the public GitHub release, register its Zenodo DOI in the citation metadata and README, and preserve the exact released files.
+Commit the public corpus without `corpus/_sources/` or private evaluation files, run CI, protect `main`, and freeze the version as `corpus-poc-v1`. Publish the public GitHub release, register its Zenodo DOI in the citation metadata and README, and preserve the exact released files. Prepare and archive the evaluation corpus separately in the private workspace.
 
 **Ready when:** CI passes, the corpus version is immutable, the public DOI is recorded, and the held-out deposit is safely sealed in the private repository. Until the private repository is established, this phase is not a complete release.
 

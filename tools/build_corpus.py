@@ -133,8 +133,11 @@ def build_domain(repo_root, corpus_root, catalog, fetch, allow_unresolved):
     rows = [artifact_row(domain, a, corpus_root, domain_root, fetch) for a in catalog["artifacts"]]
     write_csv(os.path.join(domain_root, "manifest.csv"), rows, DOMAIN_FIELDS)
     run_python(os.path.join(repo_root, "tools", "extract_corpus.py"), domain_root)
-    run_python(os.path.join(repo_root, "tools", "check_corpus.py"), domain_root,
-               "--global-manifest", os.path.join(corpus_root, "manifest.csv"))
+    check_args = [domain_root]
+    heldout_manifest = os.path.join(corpus_root, "heldout", "manifest.csv")
+    if os.path.isfile(heldout_manifest):
+        check_args.extend(["--heldout-manifest", heldout_manifest])
+    run_python(os.path.join(repo_root, "tools", "check_corpus.py"), *check_args)
     if not allow_unresolved:
         mentions = os.path.join(domain_root, "partner-mentions.csv")
         with open(mentions, newline="", encoding="utf-8") as source:
@@ -177,14 +180,13 @@ def main():
         all_rows.extend(build_domain(repo_root, corpus_root, catalog, not args.no_fetch,
                                      args.allow_unresolved_partner_mentions))
 
-    # The root manifest is the cross-domain provenance register. Preserve held-out rows;
-    # input rows are regenerated from the domain catalogues above.
+    # The public root manifest is the cross-domain provenance register for public artefacts.
+    # Held-out metadata belongs in the private workspace and is never copied here.
     root_manifest = os.path.join(corpus_root, "manifest.csv")
     old_rows = []
     if os.path.exists(root_manifest):
         with open(root_manifest, newline="", encoding="utf-8") as source:
             old_rows = list(csv.DictReader(source))
-    held_rows = [r for r in old_rows if r.get("role") not in ("input", "input-meta")]
     configured = {r["id"] for r in all_rows}
     old_other = [r for r in old_rows if r.get("role") in ("input", "input-meta") and r.get("id") not in configured]
     combined = []
@@ -193,7 +195,6 @@ def main():
         item["file"] = os.path.join("domains", item["domain"], item["file"]).replace(os.sep, "/")
         combined.append(item)
     combined.extend(old_other)
-    combined.extend(held_rows)
     dedup = {}
     for row in combined:
         dedup[(row.get("domain", "healthcare"), row["id"])] = row

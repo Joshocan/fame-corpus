@@ -20,11 +20,10 @@ Each GitHub release of this repository is intended to be archived on Zenodo with
 ```
 tools/          scripts that build and check the corpus
 metamodel/      core.ecore used to validate the public corpus XMI
-docs/           RUNBOOK.md (selection and preparation), SELECTION_LOG.md (decision history),
-                BUILD_PHASES.md, selection/ (per-corpus inclusion and exclusion rationale)
+docs/           BUILD_PHASES.md and selection/ (public build and inclusion rationale)
 corpus/
   catalog/<domain>.yaml                 selected artefacts, pinned sources and build rules
-  manifest.csv                          aggregate provenance register, including held-out hashes
+  manifest.csv                          aggregate provenance register for public artefacts
   domains/<domain>/manifest.csv         domain source register
   domains/<domain>/index-manifest.csv   allowlist of files the pipeline may read
   domains/<domain>/corpus-poc-v1.xmi    domain corpus as an EMF model
@@ -58,11 +57,11 @@ Omit `--no-fetch` to fetch Git sources at the exact commits in the catalogue. Ma
 7. **The pipeline reads only what `index-manifest.csv` lists.**
 8. **Every quotation is checked** against the cited section.
 
-Details are in `docs/RUNBOOK.md`.
+The build sequence is in `docs/BUILD_PHASES.md`; public inclusion and exclusion rationale is in `docs/selection/`.
 
 ## What is not here
 
-Held-out artefacts, the evaluation corpus and the reference correspondences are planned for a separate, closed repository until the evaluation paper is submitted. The manifest is intended to list held-out files by name, upstream link and sha256 hash so what was held out is fixed and verifiable from the first release.
+Held-out artefacts, their source inventory, evaluation corpus, and reference correspondences belong in a separate private repository. They are not listed in this public repository's manifest.
 
 ## Licences
 
