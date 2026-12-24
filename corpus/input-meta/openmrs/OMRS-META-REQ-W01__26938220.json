@@ -1,0 +1,34 @@
+{
+  "authorId": "712020:7ef381ee-b68f-43bf-bc43-cdee55c50bee",
+  "parentType": "page",
+  "parentId": "26938692",
+  "ownerId": "712020:7ef381ee-b68f-43bf-bc43-cdee55c50bee",
+  "lastOwnerId": null,
+  "createdAt": "2021-10-27T10:37:16Z",
+  "position": 3,
+  "id": "26938220",
+  "version": {
+    "number": 13,
+    "message": "",
+    "minorEdit": false,
+    "authorId": "712020:7ef381ee-b68f-43bf-bc43-cdee55c50bee",
+    "createdAt": "2024-01-25T06:56:54.000Z",
+    "ncsStepVersion": "2"
+  },
+  "spaceId": "26935378",
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "value": "<ac:layout><ac:layout-section ac:type=\"two_equal\"><ac:layout-cell>&nbsp;<ac:structured-macro ac:name=\"toc\" ac:schema-version=\"1\" ac:macro-id=\"22a87d10-bf7a-415f-b8a0-c6086dd95607\" /></ac:layout-cell><ac:layout-cell><p class=\"auto-cursor-target\"><br /></p><ac:structured-macro ac:name=\"info\" ac:schema-version=\"1\" ac:macro-id=\"a1d4079f-3685-4e43-8086-fb0f630ca666\"><ac:parameter ac:name=\"icon\">false</ac:parameter><ac:rich-text-body><p><strong>Next Steps</strong> (updated Nov 2 2021)</p><ac:task-list>\n<ac:task>\n<ac:task-id>5</ac:task-id>\n<ac:task-status>complete</ac:task-status>\n<ac:task-body>Add requirements discussed today to requirements doc here - <ac:link><ri:user ri:userkey=\"712020:7ef381ee-b68f-43bf-bc43-cdee55c50bee\" /></ac:link>&nbsp;</ac:task-body>\n</ac:task>\n<ac:task>\n<ac:task-id>6</ac:task-id>\n<ac:task-status>incomplete</ac:task-status>\n<ac:task-body>Share project w/ Community on Talk (users for design session; resources to share) - <ac:link><ri:user ri:userkey=\"712020:7ef381ee-b68f-43bf-bc43-cdee55c50bee\" /></ac:link>&nbsp;</ac:task-body>\n</ac:task>\n<ac:task>\n<ac:task-id>7</ac:task-id>\n<ac:task-status>incomplete</ac:task-status>\n<ac:task-body>Level of Effort estimates for each V1 items - ____</ac:task-body>\n</ac:task>\n<ac:task>\n<ac:task-id>12</ac:task-id>\n<ac:task-status>incomplete</ac:task-status>\n<ac:task-body>Design work kick off - ____</ac:task-body>\n</ac:task>\n</ac:task-list></ac:rich-text-body></ac:structured-macro><p class=\"auto-cursor-target\"><br /></p></ac:layout-cell></ac:layout-section><ac:layout-section ac:type=\"single\"><ac:layout-cell><p><br /></p><h2>Use Case Breakdown</h2><h3>Major Needs</h3><ul><li>&quot;Make it&nbsp;<strong>fast</strong> to do my orders&quot;</li><li>Expect <em>results</em> to be in same area as <em>orders</em></li></ul><h3>V1: The Essentials</h3><ul><li>Labs:<ul><li>Order individual tests</li><li>Order panels of tests</li><li>Flag tests as &quot;urgent&quot;</li><li>Easily search tests</li><li>Comments (e.g. for lab, phlebotomist)</li><li>Edit Panel content (e.g. via Labset concept type; reconstruct a LabSet members)</li></ul></li><li>Diagnostics:<ul><li>Flag as urgent</li><li>Order test by modality (x-ray, CT scan, etc)</li><li>Specify comments/history/clinical indication (so Xray Tech and Radiologist reviewer know what you're concerned about / looking for)</li><li>Choose a type (e.g. CXR PA/Lateral vs CXR Portable)</li></ul></li></ul><h3>V2: Order Sets</h3><p><em>e.g. Pneumonia workup: CXR, Sputum for AFB, CBC panel...</em></p><p><em>e.g. HIV Monitoring Set</em></p><ul><li>See multiple things commonly ordered at the same time - one click gives you everything you need</li><li>View suggested tests by condition (e.g. Pneumonia)</li><li>Admin: Create/update order sets via UI (no code)</li><li>Admin: Ability to import Order Sets (not have to create from scratch for each site/go-live)</li></ul><h3>V3: More complex</h3><ul><li>Easily find common/favorite tests</li><li>Repeat Tests (e.g. VL next visit)</li><li>Scheduled Tests (e.g. HgA1C in 3 months)</li><li>Scheduled Tests with an ordered relationship (e.g. Blood Cultures repeated in time sequence)</li><li>Order Sets with additional layers of Decision Support (e.g. DVT prophylaxis - walks you through decision support to pick right thinner based on kidney function)</li></ul><h2>Technical Implementation Plan</h2><ul><li>Orders and Results will be connected through an API call to the OpenMRS data model (through the &quot;obs_order_id&quot;) - for any result, you will be able to point back to order that generated it.&nbsp;<ul><li>Agreement Nov 2: Use orders, not obs. Link results back to order by using order_id (<a href=\"https://docs.openmrs.org/datamodel/openmrs-refapp-data-model-1.9.html\" style=\"letter-spacing: 0.0px;\">order.order_id</a><span style=\"letter-spacing: 0.0px;\">) in obs table</span></li></ul></li></ul><p><ac:image ac:thumbnail=\"true\" ac:width=\"200\"><ri:attachment ri:filename=\"image2021-11-2_9-12-11.png\" /></ac:image></p><p><br /></p><h2>Discussion/Meeting History</h2><ul><li>2021 Nov 2: Requirements discussion &amp; <a href=\"https://metroretro.io/board/LBLGK23O4C66\">whiteboarding</a>: UCSF (Mwariri, Wamz, Eudson, Amos), OHRI/CDC (Nirupa), PIH (David), Ampath (JJ), OpenMRS (Grace)</li></ul><h2>Helpful References</h2><ul><li>Widget in RefApp PIH is using for lab orders</li><li>EHR SAFER Guidelines: Computerized Provider Order Entry with Decision Support <a href=\"https://www.healthit.gov/sites/default/files/safer/guides/safer_cpoe.pdf\">https://www.healthit.gov/sites/default/files/safer/guides/safer_cpoe.pdf</a>&nbsp;</li><li>Historic OMRS Order Entry documentation<br /><ul><li>2020: <ac:link><ri:page ri:content-title=\"PIH EMR Lab ordering and results for COVID-19\" /></ac:link></li><li>2020: <ac:link><ri:page ri:content-title=\"Labs - Orders and View Results\" ri:space-key=\"Archives\" /></ac:link></li><li>2019: <ac:link><ri:page ri:content-title=\"Order Entry End User Guide for Lab Orders\" /></ac:link></li><li>2018: <ac:link><ri:page ri:content-title=\"Lab Order Entry\" ri:space-key=\"Archives\" /></ac:link></li><li>2018: <ac:link><ri:page ri:content-title=\"Order Entry UI\" /></ac:link></li></ul></li></ul></ac:layout-cell></ac:layout-section></ac:layout>"
+    }
+  },
+  "status": "current",
+  "title": "O3 Lab & Diagnostics Ordering MVP",
+  "_links": {
+    "editui": "/spaces/projects/pages/edit-v2/26938220",
+    "webui": "/spaces/projects/pages/26938220/O3+Lab+Diagnostics+Ordering+MVP",
+    "edituiv2": "/spaces/projects/pages/edit-v2/26938220",
+    "tinyui": "/x/bAubAQ",
+    "base": "https://openmrs.atlassian.net/wiki"
+  }
+}
