@@ -1,0 +1,1232 @@
+schema_version: 1
+domain: healthcare
+description: OpenMRS and OpenELIS laboratory order-to-result corpus plus shared FHIR R4 inputs.
+artifacts:
+- id: OMRS-API-01
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Orders/order.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Orders/order.md
+  file: input-raw/openmrs/OMRS-API-01__order.md
+  expected_bytes: 13928
+  expected_sha256: ad1b47559873cad4878a6688eba30c12089853cd889becd5a924de3733ca94ad
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-API-02
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Orders/order_type.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Orders/order_type.md
+  file: input-raw/openmrs/OMRS-API-02__order_type.md
+  expected_bytes: 11566
+  expected_sha256: bc5ed9a16c842cbd8ad239c684a71894cf23e575cb2bde29058c1193f17babf8
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-API-03
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Observations/obs.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Observations/obs.md
+  file: input-raw/openmrs/OMRS-API-03__obs.md
+  expected_bytes: 12996
+  expected_sha256: 37440ea9c417bcc537c1421d0331dc42b054b35a906430abbb09323a414b1b07
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-API-04
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Encounter/encounter.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Encounter/encounter.md
+  file: input-raw/openmrs/OMRS-API-04__encounter.md
+  expected_bytes: 30987
+  expected_sha256: 45bb6a558f9c69fca40875ceaf933fd1de3c7048b9280035099e61eeaa153a40
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-API-05
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Concepts/concept.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Concepts/concept.md
+  file: input-raw/openmrs/OMRS-API-05__concept.md
+  expected_bytes: 61682
+  expected_sha256: 8c2ce255a1ec79f14fa5c321adf7437df7c941a1c42b10aab9258502de1ecd13
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-API-06
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Concepts/concepts_class.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Concepts/concepts_class.md
+  file: input-raw/openmrs/OMRS-API-06__concepts_class.md
+  expected_bytes: 9036
+  expected_sha256: aeea5bfc7e80edb1e1830910c00985424222f4166f6d05763a408de5beef18eb
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-API-07
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Concepts/concept_source.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Concepts/concept_source.md
+  file: input-raw/openmrs/OMRS-API-07__concept_source.md
+  expected_bytes: 10527
+  expected_sha256: 2a0e5ca15053e81b101ef8576301607c2234bbbb351e51e9963e280282a865ff
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: terminology binding
+- id: OMRS-API-08
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Concepts/concept_map_type.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Concepts/concept_map_type.md
+  file: input-raw/openmrs/OMRS-API-08__concept_map_type.md
+  expected_bytes: 10816
+  expected_sha256: 99f46f670ed2c259321edb5343bfb916404af0c2860c8f2a73c9459e690a0d71
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: terminology binding
+- id: OMRS-API-09
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Concepts/concept_reference_term_type.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Concepts/concept_reference_term_type.md
+  file: input-raw/openmrs/OMRS-API-09__concept_reference_term_type.md
+  expected_bytes: 12276
+  expected_sha256: a9a1d684090b39b414d682df0738251cde6071ff1db2d7fcaca805310650d4d6
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: terminology binding
+- id: OMRS-API-10
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Patient/patients.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Patient/patients.md
+  file: input-raw/openmrs/OMRS-API-10__patients.md
+  expected_bytes: 44958
+  expected_sha256: f4e04b8868e647db709ea78293032ec871c326ff337403f831c605128f884546
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-API-11
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-rest-api-docs/blob/8d84cb58be0edf75aaf52af63532396c5a93fb44/source/includes/Patient/patient_identifier_type.md
+    repo: openmrs/openmrs-contrib-rest-api-docs
+    ref: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    commit: 8d84cb58be0edf75aaf52af63532396c5a93fb44
+    path: source/includes/Patient/patient_identifier_type.md
+  file: input-raw/openmrs/OMRS-API-11__patient_identifier_type.md
+  expected_bytes: 12078
+  expected_sha256: ee8e3e30fbc2b595523050edc44ef98430b009a0fca43ada464f2a72dbb3f66b
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-API-12
+  system: openmrs
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-contrib-o3-docs/blob/e61c362e8917e48c8b9fa22fe9821c19f2dbfc7b/content/en-US/docs/backend/fhir-api.mdx
+    repo: openmrs/openmrs-contrib-o3-docs
+    ref: e61c362e8917e48c8b9fa22fe9821c19f2dbfc7b
+    commit: e61c362e8917e48c8b9fa22fe9821c19f2dbfc7b
+    path: content/en-US/docs/backend/fhir-api.mdx
+  file: input-raw/openmrs/OMRS-API-12__fhir-api.mdx
+  expected_bytes: 12250
+  expected_sha256: b4baedcda9132d535c19f2dcb001efa32a5d4c0b481563388db01d00875154aa
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy_as_markdown
+  notes: describes current FHIR2, newer than pinned 2.2.0
+- id: OMRS-SCH-01
+  system: openmrs
+  role: input
+  kind: schema
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-core/blob/cdf442b81cf2a8e39127ebebff2e155751596da1/api/src/main/resources/org/openmrs/liquibase/snapshots/schema-only/liquibase-schema-only-2.5.x.xml
+    repo: openmrs/openmrs-core
+    ref: 2.6.17
+    commit: cdf442b81cf2a8e39127ebebff2e155751596da1
+    path: api/src/main/resources/org/openmrs/liquibase/snapshots/schema-only/liquibase-schema-only-2.5.x.xml
+  file: input-raw/openmrs/OMRS-SCH-01__liquibase-schema-only-2.5.x.xml
+  expected_bytes: 430292
+  expected_sha256: 830116b08b09aed7f7c6e49bdfb3d76b446edc191646a64bea5b5847324dbbdd
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: OpenMRS 2.5.x
+  source_group: OMRS-SCH
+  transform: filter_liquibase_lab_tables
+  notes: base snapshot; filter to lab tables
+- id: OMRS-SCH-01b
+  system: openmrs
+  role: input
+  kind: schema
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-core/blob/cdf442b81cf2a8e39127ebebff2e155751596da1/api/src/main/resources/org/openmrs/liquibase/updates/liquibase-update-to-latest-2.5.x.xml
+    repo: openmrs/openmrs-core
+    ref: 2.6.17
+    commit: cdf442b81cf2a8e39127ebebff2e155751596da1
+    path: api/src/main/resources/org/openmrs/liquibase/updates/liquibase-update-to-latest-2.5.x.xml
+  file: input-raw/openmrs/OMRS-SCH-01b__liquibase-update-to-latest-2.5.x.xml
+  expected_bytes: 19827
+  expected_sha256: 92ff81b48a2c27e37bb5f7276d3edcf026b21a159393977ee8107d5dbec4583a
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: OpenMRS 2.5.x
+  source_group: OMRS-SCH
+  transform: filter_liquibase_lab_tables
+  notes: changes orders, test_order; filter
+- id: OMRS-SCH-01c
+  system: openmrs
+  role: input
+  kind: schema
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-core/blob/cdf442b81cf2a8e39127ebebff2e155751596da1/api/src/main/resources/org/openmrs/liquibase/updates/liquibase-update-to-latest-2.6.x.xml
+    repo: openmrs/openmrs-core
+    ref: 2.6.17
+    commit: cdf442b81cf2a8e39127ebebff2e155751596da1
+    path: api/src/main/resources/org/openmrs/liquibase/updates/liquibase-update-to-latest-2.6.x.xml
+  file: input-raw/openmrs/OMRS-SCH-01c__liquibase-update-to-latest-2.6.x.xml
+  expected_bytes: 9034
+  expected_sha256: 29c0bdebc259e8a940ee90eb795763065f7f945fe244a2422b64e6a27a5300d6
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: OpenMRS 2.6.x
+  source_group: OMRS-SCH
+  transform: filter_liquibase_lab_tables
+  notes: changes patient_identifier; filter
+- id: OMRS-MAN-01
+  system: openmrs
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-esm-patient-chart/blob/45cb44919ca658d571a30355536c03e775552678/packages/esm-patient-orders-app/README.md
+    repo: openmrs/openmrs-esm-patient-chart
+    ref: v13.0.1
+    commit: 45cb44919ca658d571a30355536c03e775552678
+    path: packages/esm-patient-orders-app/README.md
+  file: input-raw/openmrs/OMRS-MAN-01__README.md
+  expected_bytes: 4304
+  expected_sha256: eff4317eda380b271aab4ff3b000dc1b1fc69408f50a33da22a303cdbd2dc91d
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-MAN-02
+  system: openmrs
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-esm-patient-chart/blob/45cb44919ca658d571a30355536c03e775552678/packages/esm-patient-tests-app/README.md
+    repo: openmrs/openmrs-esm-patient-chart
+    ref: v13.0.1
+    commit: 45cb44919ca658d571a30355536c03e775552678
+    path: packages/esm-patient-tests-app/README.md
+  file: input-raw/openmrs/OMRS-MAN-02__README.md
+  expected_bytes: 3325
+  expected_sha256: ac4f76c08ad4bcf0b95f25c1fb04dc8995488e018632e46c93728b408a9924c8
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OMRS-SCH-02
+  system: openmrs
+  role: input
+  kind: schema
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-esm-patient-chart/blob/45cb44919ca658d571a30355536c03e775552678/packages/esm-patient-orders-app/src/config-schema.ts
+    repo: openmrs/openmrs-esm-patient-chart
+    ref: v13.0.1
+    commit: 45cb44919ca658d571a30355536c03e775552678
+    path: packages/esm-patient-orders-app/src/config-schema.ts
+  file: input-raw/openmrs/OMRS-SCH-02__config-schema.ts
+  expected_bytes: 4677
+  expected_sha256: 838eeb49cad6a4888fa416576f68b783b23f530649f460ebc0e82a1ec334bdf8
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: optional
+- id: OMRS-SCH-03
+  system: openmrs
+  role: input
+  kind: schema
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-esm-patient-chart/blob/45cb44919ca658d571a30355536c03e775552678/packages/esm-patient-tests-app/src/config-schema.ts
+    repo: openmrs/openmrs-esm-patient-chart
+    ref: v13.0.1
+    commit: 45cb44919ca658d571a30355536c03e775552678
+    path: packages/esm-patient-tests-app/src/config-schema.ts
+  file: input-raw/openmrs/OMRS-SCH-03__config-schema.ts
+  expected_bytes: 4692
+  expected_sha256: 877e0963b951586722acd75459060a94f5f86895ff05d178411760e315380122
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: optional
+- id: OMRS-WF-01
+  system: openmrs
+  role: input
+  kind: workflowDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-esm-laboratory-app/blob/a8368280541c4fc42113bad55aeab8658e344109/README.md
+    repo: openmrs/openmrs-esm-laboratory-app
+    ref: v1.6.0
+    commit: a8368280541c4fc42113bad55aeab8658e344109
+    path: README.md
+  file: input-raw/openmrs/OMRS-WF-01__README.md
+  expected_bytes: 7801
+  expected_sha256: b1ddc01dd95898023d4fd307bf83a878386f992ea3151df00739f64b0fd0959f
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: 'SCOPE FLAG: only if O3 Lab App is in scope'
+- id: OMRS-SCH-04
+  system: openmrs
+  role: input
+  kind: schema
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/openmrs/openmrs-esm-laboratory-app/blob/a8368280541c4fc42113bad55aeab8658e344109/src/config-schema.ts
+    repo: openmrs/openmrs-esm-laboratory-app
+    ref: v1.6.0
+    commit: a8368280541c4fc42113bad55aeab8658e344109
+    path: src/config-schema.ts
+  file: input-raw/openmrs/OMRS-SCH-04__config-schema.ts
+  expected_bytes: 1946
+  expected_sha256: 59c7a1d653ebb38ee0370fbb83852a539c0ddd461ef03b17cc7c5dd1c061d815
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: optional; SCOPE FLAG
+- id: OE-MAN-01
+  system: openelis
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/docs/User%20Manual.md
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: docs/User Manual.md
+  file: input-raw/openelis/OE-MAN-01__User_Manual.md
+  expected_bytes: 278598
+  expected_sha256: b726ac8351f7e63fbb8e9c2a75d449f7350b0774e4eee16563d6cc2d05152884
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: split_openelis_manual_parts
+  notes: 2024 manual; extract Parts 4, 5, 12, 13
+- id: OE-MAN-02
+  system: openelis
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/docs/configuration/test-results-configuration.md
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: docs/configuration/test-results-configuration.md
+  file: input-raw/openelis/OE-MAN-02__test-results-configuration.md
+  expected_bytes: 6897
+  expected_sha256: df1e82714b73170c56744907ec9def889652780c7b6e02d3b7d108319bcd59ce
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OE-MAN-03
+  system: openelis
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/docs/panel-loinc-terminology-migration.md
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: docs/panel-loinc-terminology-migration.md
+  file: input-raw/openelis/OE-MAN-03__panel-loinc-terminology-migration.md
+  expected_bytes: 4283
+  expected_sha256: eac7de6e648d5ad9bf1917d41e6f2b34bd7f277f9fdbcd1cc620156bece3e2b0
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: terminology binding
+- id: OE-REQ-01
+  system: openelis
+  role: input
+  kind: requirement
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/specs/010-sample-management/spec.md
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: specs/010-sample-management/spec.md
+  file: input-raw/openelis/OE-REQ-01__spec.md
+  expected_bytes: 18224
+  expected_sha256: 45a002a58f8c71a510dad3ddef322eedc58462021e12fe11148d06792cd61331
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OE-REQ-02
+  system: openelis
+  role: input
+  kind: requirement
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/specs/OGC-949-unified-test-catalog/spec.md
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: specs/OGC-949-unified-test-catalog/spec.md
+  file: input-raw/openelis/OE-REQ-02__spec.md
+  expected_bytes: 52268
+  expected_sha256: fb1bfbd4e0ef88c4b22ef09a8a9126fe9e495b7e43c3c8c065b6f5453c330289
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OE-SCH-01
+  system: openelis
+  role: input
+  kind: schema
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/specs/010-sample-management/data-model.md
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: specs/010-sample-management/data-model.md
+  file: input-raw/openelis/OE-SCH-01__data-model.md
+  expected_bytes: 32861
+  expected_sha256: 5a7661ac225924de71f473864951c45566e6bbc8fceacb83a91bcad44f5d0f6f
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OE-API-01
+  system: openelis
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/specs/010-sample-management/contracts/add-tests.openapi.yml
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: specs/010-sample-management/contracts/add-tests.openapi.yml
+  file: input-raw/openelis/OE-API-01__add-tests.openapi.yml
+  expected_bytes: 10932
+  expected_sha256: 0d5781ddcd14111e8a12c51d94049b39ee34de03b218ea4d43b608bd9b7da6e6
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OE-API-02
+  system: openelis
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/specs/010-sample-management/contracts/create-aliquot.openapi.yml
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: specs/010-sample-management/contracts/create-aliquot.openapi.yml
+  file: input-raw/openelis/OE-API-02__create-aliquot.openapi.yml
+  expected_bytes: 10990
+  expected_sha256: 1f0fa8a13c7f993df546ac96a4a1f4deb366f892807d6894b94a649c11852907
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OE-API-03
+  system: openelis
+  role: input
+  kind: apiDoc
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/OpenELIS-Global-2/blob/bcead488e7c6a633113a5981bb2131690c1dbab3/specs/010-sample-management/contracts/search-samples.openapi.yml
+    repo: DIGI-UW/OpenELIS-Global-2
+    ref: 3.3.0
+    commit: bcead488e7c6a633113a5981bb2131690c1dbab3
+    path: specs/010-sample-management/contracts/search-samples.openapi.yml
+  file: input-raw/openelis/OE-API-03__search-samples.openapi.yml
+  expected_bytes: 12580
+  expected_sha256: 1f0a24e57e28e84edd070afad8a3cd05771f9c6ae2621cffd72802cac48caeca
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: copy
+  notes: ''
+- id: OE-MAN-04
+  system: openelis
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/openelis-docs/blob/622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4/docs-manual/publish/order-entry-v5/enter-order.xhtml
+    repo: DIGI-UW/openelis-docs
+    ref: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    commit: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    path: docs-manual/publish/order-entry-v5/enter-order.xhtml
+  file: input-raw/openelis/OE-MAN-04__enter-order.xhtml
+  expected_bytes: 18411
+  expected_sha256: 4e4cdc83e277f2a7441bb7faccef81d431e0fdd3310693f6b35a6187f8424438
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: OpenELIS 3.3.0
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: 3.3.0 page; check status in contracts.json
+- id: OE-MAN-05
+  system: openelis
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/openelis-docs/blob/622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4/docs-manual/publish/order-entry-v5/prepare-samples.xhtml
+    repo: DIGI-UW/openelis-docs
+    ref: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    commit: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    path: docs-manual/publish/order-entry-v5/prepare-samples.xhtml
+  file: input-raw/openelis/OE-MAN-05__prepare-samples.xhtml
+  expected_bytes: 16260
+  expected_sha256: 0ebce46b96f319746c5e580c36e545184c3e92f2d619c781fbeb3101e2204a20
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: OpenELIS 3.3.0
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: 3.3.0 page; check status
+- id: OE-MAN-06
+  system: openelis
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/openelis-docs/blob/622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4/docs-manual/publish/order-entry-v4/sample-check.xhtml
+    repo: DIGI-UW/openelis-docs
+    ref: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    commit: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    path: docs-manual/publish/order-entry-v4/sample-check.xhtml
+  file: input-raw/openelis/OE-MAN-06__sample-check.xhtml
+  expected_bytes: 5739
+  expected_sha256: 473c86e74e3209e23016e6203d55d8a33aaebcbf7c7dc7e21f465adf1838d6d4
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: OpenELIS 3.3.0
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: 3.3.0 page; check status
+- id: OE-MAN-07
+  system: openelis
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/openelis-docs/blob/622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4/docs-manual/publish/results-330/results-entry.xhtml
+    repo: DIGI-UW/openelis-docs
+    ref: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    commit: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    path: docs-manual/publish/results-330/results-entry.xhtml
+  file: input-raw/openelis/OE-MAN-07__results-entry.xhtml
+  expected_bytes: 15098
+  expected_sha256: 93d1ae40dbb19cd53555a8c64d2c1a68fe850f0383208bdd28df7c0201372620
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: OpenELIS 3.3.0
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: 3.3.0 page; live
+- id: OE-MAN-08
+  system: openelis
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/openelis-docs/blob/622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4/docs-manual/publish/validation-v4.xhtml
+    repo: DIGI-UW/openelis-docs
+    ref: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    commit: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    path: docs-manual/publish/validation-v4.xhtml
+  file: input-raw/openelis/OE-MAN-08__validation-v4.xhtml
+  expected_bytes: 15494
+  expected_sha256: 32716e8e4273ab96f5e9eafe06b778f4860f167568b849b0158c8573a89f3c05
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: OpenELIS 3.2.2.0
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: 3.3.0 page; End User Manual
+- id: OE-META-01
+  system: openelis
+  role: input-meta
+  kind: '-'
+  coverage: system
+  source:
+    type: git
+    uri: https://github.com/DIGI-UW/openelis-docs/blob/622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4/docs-manual/contracts.json
+    repo: DIGI-UW/openelis-docs
+    ref: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    commit: 622e9a0de084f1d4d7c5c0c0b628f6227d9bacb4
+    path: docs-manual/contracts.json
+  file: input-meta/openelis/OE-META-01__contracts.json
+  expected_bytes: 94363
+  expected_sha256: 954583d53af6823dc34fdccb57039840a74726aa706a081b6811bb8ec469968a
+  licence: MPL-2.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: metadata_only
+  notes: metadata for page status/version; NOT indexed
+- id: SHR-FHIR-01
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-01__StructureDefinition-Task.json
+  expected_bytes: 97924
+  expected_sha256: a454729c3b82ccfb75fbc3350eb19fe12630187cd97e6224755b34758af6bb78
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-02
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-02__StructureDefinition-ServiceRequest.json
+  expected_bytes: 90661
+  expected_sha256: 86464c97c8041f7fbab00c47ac09e801ddc9f48fde5fe5fd8f3c774bc2a62bd3
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-03
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-03__StructureDefinition-DiagnosticReport.json
+  expected_bytes: 65737
+  expected_sha256: 9250647e26bd893484eefbd133ff9813cf7c7cc295afd48e1df9a1ee2b770225
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-04
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-04__StructureDefinition-Observation.json
+  expected_bytes: 119966
+  expected_sha256: 037032dfe299064946ecfc195e4b8b921f6fef6b31e9dc571131bf7fc138e633
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-05
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-05__StructureDefinition-Specimen.json
+  expected_bytes: 75351
+  expected_sha256: 7104b14e414460a02b17c576f86ff3cc0a1414789fe789aecc9a3ab7c1e2ce74
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-06
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-06__StructureDefinition-Patient.json
+  expected_bytes: 88208
+  expected_sha256: 7f157a56ade5c6a9d4c8d13d676a0069a585412578f6a93f794baf9e8d0a4bd4
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-07
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-07__ValueSet-request-status.json
+  expected_bytes: 1079
+  expected_sha256: 6e26ec47034aeb1849133543fc7be38d9a7e8012f641f2fb4fd1268755c03a3d
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-08
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-08__CodeSystem-request-status.json
+  expected_bytes: 2430
+  expected_sha256: 9d0dbcee5f0f9d31c8153010ba7a3de41828728629dbd5fd8d2d9d0a9b7b9e44
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-09
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-09__ValueSet-task-status.json
+  expected_bytes: 1042
+  expected_sha256: 07500a7e70f3846ab3e9b6cf967bf81e360428f4cc830c1f133d972fcb70d7a6
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-10
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-10__CodeSystem-task-status.json
+  expected_bytes: 2575
+  expected_sha256: e6c7f559f18e628ccdebe3308b13b1b1e52473f5516e8f88972323ee70d9f78b
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-11
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-11__ValueSet-observation-status.json
+  expected_bytes: 1200
+  expected_sha256: 06f37bb7586c79c48ef1ba8d33d522416d5323021d5f952e72778e1dceecfe49
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-12
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-12__CodeSystem-observation-status.json
+  expected_bytes: 3132
+  expected_sha256: d5fd6b5a5dd8159ee2df7c9dede41cb8e9a8d13d914a28d6a5e2cab181003554
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-13
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-13__ValueSet-diagnostic-report-status.json
+  expected_bytes: 1110
+  expected_sha256: 8f428c9745ffc4a379485984a4a1b4371ee974a5a69a3e32f366e5cff1ca4750
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-14
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    repo: https://packages.fhir.org/hl7.fhir.r4.core/4.0.1
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-14__CodeSystem-diagnostic-report-status.json
+  expected_bytes: 3063
+  expected_sha256: 998bb57c3293c9f56d36e0aea1626fcd4b0806e7196635ccf4b4dc499fbbf09b
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: copy
+  notes: FHIR R4 4.0.1 package
+- id: SHR-FHIR-15
+  system: shared
+  role: input
+  kind: profile
+  coverage: normative
+  source:
+    type: manual
+    uri: https://hl7.org/fhir/R4/workflow-communications.html
+    repo: https://hl7.org/fhir/R4/workflow-communications.html
+    ref: 4.0.1
+    commit: ''
+    path: ''
+  file: input-raw/shared/fhir-r4/SHR-FHIR-15__workflow-communications.html
+  expected_bytes: 41265
+  expected_sha256: e185422538979ae6940d8d81c9bcceb2235ffbd70155f1b28eff86f2a53d872e
+  licence: CC0-1.0
+  retrieved: '2026-12-23'
+  describes_version: FHIR R4 4.0.1
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: FHIR R4 workflow communications page
+- id: OMRS-MAN-W01
+  system: openmrs
+  role: input
+  kind: manual
+  coverage: system
+  source:
+    type: manual
+    uri: https://openmrs.atlassian.net/wiki/spaces/projects/pages/26936830
+    repo: https://openmrs.atlassian.net/wiki/spaces/projects/pages/26936830
+    ref: Confluence v12
+    commit: ''
+    path: ''
+  file: input-raw/openmrs/OMRS-MAN-W01__26936830.html
+  expected_bytes: 8422
+  expected_sha256: a4d9bfabdfc237f0b958d5ad38513966e0bbbe6dd76a612bd7057504d1a1c809
+  licence: CC-BY-4.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: Order Entry End User Guide for Lab Orders; Confluence status=current; page version created 2019-04-04T13:45:55.000Z;
+    CC-BY-4.0 per OpenMRS Copyright and DMCA Policy for original website content; no alternate licence notice in
+    captured page body; referenced attachments not included
+- id: OMRS-META-W01
+  system: openmrs
+  role: input-meta
+  kind: '-'
+  coverage: system
+  source:
+    type: manual
+    uri: https://openmrs.atlassian.net/wiki/spaces/projects/pages/26936830
+    repo: https://openmrs.atlassian.net/wiki/spaces/projects/pages/26936830
+    ref: Confluence v12
+    commit: ''
+    path: ''
+  file: input-meta/openmrs/OMRS-META-W01__26936830.json
+  expected_bytes: 9537
+  expected_sha256: b5d0ae444ced24bfb6ca72cb6cdcf8f9a5392654cb96e36043c3fd9012e049a2
+  licence: CC-BY-4.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: metadata_only
+  notes: API response metadata for OMRS-MAN-W01; status=current; created=2019-04-04T13:45:55.000Z; API envelope
+    includes the page storage body; same OpenMRS website content licence basis as corresponding snapshot
+- id: OMRS-REQ-W01
+  system: openmrs
+  role: input
+  kind: requirement
+  coverage: system
+  source:
+    type: manual
+    uri: https://openmrs.atlassian.net/wiki/spaces/projects/pages/26938220
+    repo: https://openmrs.atlassian.net/wiki/spaces/projects/pages/26938220
+    ref: Confluence v13
+    commit: ''
+    path: ''
+  file: input-raw/openmrs/OMRS-REQ-W01__26938220.html
+  expected_bytes: 5280
+  expected_sha256: 67a393ce6084129b1c3e3418802399dcf432d6cb7e32b6f093b863d21e931fb4
+  licence: CC-BY-4.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: O3 Lab & Diagnostics Ordering MVP; Confluence status=current; page version created 2024-01-25T06:56:54.000Z;
+    CC-BY-4.0 per OpenMRS Copyright and DMCA Policy for original website content; no alternate licence notice in
+    captured page body; referenced attachments not included
+- id: OMRS-META-REQ-W01
+  system: openmrs
+  role: input-meta
+  kind: '-'
+  coverage: system
+  source:
+    type: manual
+    uri: https://openmrs.atlassian.net/wiki/spaces/projects/pages/26938220
+    repo: https://openmrs.atlassian.net/wiki/spaces/projects/pages/26938220
+    ref: Confluence v13
+    commit: ''
+    path: ''
+  file: input-meta/openmrs/OMRS-META-REQ-W01__26938220.json
+  expected_bytes: 6281
+  expected_sha256: ea62f33123333c87dcab7725f106072dec8314ceee3d4a0b0aa4c9c07f587e43
+  licence: CC-BY-4.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: metadata_only
+  notes: API response metadata for OMRS-REQ-W01; status=current; created=2024-01-25T06:56:54.000Z; API envelope
+    includes the page storage body; same OpenMRS website content licence basis as corresponding snapshot
+- id: OMRS-REQ-W02
+  system: openmrs
+  role: input
+  kind: requirement
+  coverage: system
+  source:
+    type: manual
+    uri: https://openmrs.atlassian.net/wiki/spaces/projects/pages/735772680/Orders+App+and+Lab+App+Improvements+2026
+    repo: https://openmrs.atlassian.net/wiki/spaces/projects/pages/735772680/Orders+App+and+Lab+App+Improvements+2026
+    ref: Confluence v13
+    commit: ''
+    path: ''
+  file: input-raw/openmrs/OMRS-REQ-W02__735772680.html
+  expected_bytes: 17174
+  expected_sha256: ce5b8d53cd85254bd8978355325795c6349b9f6bacf3caaf9b7dde3ea434a878
+  licence: CC-BY-4.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: convert_html_to_markdown
+  notes: Orders App and Lab App Improvements 2026; Confluence status=current; page version created 2026-10-15T06:35:20.911Z;
+    CC-BY-4.0 per OpenMRS Copyright and DMCA Policy for original website content; no alternate licence notice in
+    captured page body; referenced attachments not included
+- id: OMRS-META-REQ-W02
+  system: openmrs
+  role: input-meta
+  kind: '-'
+  coverage: system
+  source:
+    type: manual
+    uri: https://openmrs.atlassian.net/wiki/spaces/projects/pages/735772680/Orders+App+and+Lab+App+Improvements+2026
+    repo: https://openmrs.atlassian.net/wiki/spaces/projects/pages/735772680/Orders+App+and+Lab+App+Improvements+2026
+    ref: Confluence v13
+    commit: ''
+    path: ''
+  file: input-meta/openmrs/OMRS-META-REQ-W02__735772680.json
+  expected_bytes: 18574
+  expected_sha256: 32f3e01cf26489189372f55a49626cdea5c1f8e0ecb7c9df8a8382d65dad4ed7
+  licence: CC-BY-4.0
+  retrieved: '2026-12-23'
+  describes_version: ''
+  source_group: ''
+  transform: metadata_only
+  notes: API response metadata for OMRS-REQ-W02; status=current; created=2026-10-15T06:35:20.911Z; API envelope
+    includes the page storage body; same OpenMRS website content licence basis as corresponding snapshot
+- id: OE-SCH-02
+  system: openelis
+  role: input
+  kind: schema
+  coverage: system
+  source:
+    type: manual
+    uri: https://hub.docker.com/r/itechuw/openelis-global-2-database/tags?name=3.3.0
+    repo: https://hub.docker.com/r/itechuw/openelis-global-2-database/tags?name=3.3.0
+    ref: 3.3.0; sha256:4a85cb299cfaa769657b91b7a629f49e9987f65f7ffd702582e28bdcfbdc906e
+    commit: ''
+    path: ''
+  file: input-raw/openelis/OE-SCH-02__clinlims-schema.sql
+  expected_bytes: 293818
+  expected_sha256: 166228a0bc4f6ffcf92eb66a08c662a8662884a96c08797fcb8f52608c8f20bd
+  licence: MPL-2.0
+  retrieved: '2026-12-24'
+  describes_version: OpenELIS Global 3.3.0
+  source_group: ''
+  transform: copy
+  notes: Full clinlims schema-only dump from itechuw/openelis-global-2-database:3.3.0 (linux/amd64); image digest
+    sha256:4a85cb299cfaa769657b91b7a629f49e9987f65f7ffd702582e28bdcfbdc906e; no clinical row data

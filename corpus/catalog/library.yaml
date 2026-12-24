@@ -1,0 +1,5 @@
+schema_version: 1
+domain: library
+status: planned
+description: Add selected library-system artefacts here when the library experiment is scoped.
+artifacts: []
