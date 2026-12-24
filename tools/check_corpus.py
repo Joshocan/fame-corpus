@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Leakage and consistency checks before the corpus is frozen.
 
-Usage:  python3 check_corpus.py <corpus-dir>
+Usage:  python3 check_corpus.py <domain-corpus-dir> [--global-manifest <path>]
 
 1. No file the pipeline may index sits under heldout/.
 2. No indexed file is byte-identical to a held-out file.
@@ -13,7 +13,7 @@ Usage:  python3 check_corpus.py <corpus-dir>
    artefacts, amendments share their base's group, and neither relation has a cycle.
 Exit code 1 if checks 1, 2, 3 or 5 fail. Check 4 never fails; it writes partner-mentions.csv for review.
 """
-import csv, hashlib, os, re, sys
+import argparse, csv, hashlib, os, re, sys
 
 PARTNER = {  # mentions of ANOTHER system inside one system's input
     "openmrs": re.compile(r"open\s?elis|\bELIS\b|open\s?emr", re.I),
@@ -27,10 +27,13 @@ def sha256(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def main(corpus):
+def main(corpus, global_manifest=None):
     ok = True
     idx = list(csv.DictReader(open(os.path.join(corpus, "index-manifest.csv"), encoding="utf-8")))
     man = list(csv.DictReader(open(os.path.join(corpus, "manifest.csv"), encoding="utf-8")))
+    global_rows = man
+    if global_manifest:
+        global_rows = list(csv.DictReader(open(global_manifest, encoding="utf-8")))
 
     # 1
     bad = [i["index_file"] for i in idx if i["index_file"].startswith("heldout")]
@@ -38,7 +41,7 @@ def main(corpus):
     ok &= not bad
 
     # 2
-    held = {m["sha256"]: m["id"] for m in man if m["role"] == "heldout"}
+    held = {m["sha256"]: m["id"] for m in global_rows if m["role"] == "heldout"}
     clash = [(i["index_file"], held[i["sha256"]]) for i in idx if i["sha256"] in held]
     print(f"[2] indexed files identical to a held-out file: {len(clash)}")
     for c in clash:
@@ -129,6 +132,8 @@ def main(corpus):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("corpus", help="domain corpus directory")
+    parser.add_argument("--global-manifest", help="root manifest used to check held-out hashes")
+    args = parser.parse_args()
+    main(args.corpus, args.global_manifest)

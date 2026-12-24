@@ -21,8 +21,9 @@ def main(corpus, out):
         else:
             manual.append(r)
     lines = ["# Notice: third-party content in this repository", "",
-             "This repository redistributes selected files from the sources below, unchanged in `corpus/input-raw/` "
-             "and converted in format only in `corpus/input/`. Each file keeps the licence of its source. "
+             "This repository redistributes selected files from the sources below, unchanged in "
+             "`corpus/domains/<domain>/input-raw/` and converted in format only in "
+             "`corpus/domains/<domain>/input/`. Each file keeps the licence of its source. "
              "Licence texts are in `corpus/licences/`. The exact upstream location of every file, at the pinned "
              "commit, is in the `uri` column of `corpus/manifest.csv`.", "",
              "## From GitHub repositories", "",

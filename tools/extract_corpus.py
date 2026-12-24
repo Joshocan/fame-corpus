@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Normalise the INPUT artefacts into the files the pipeline may index.
 
-Usage:  python3 extract_corpus.py <corpus-dir>
+Usage:  python3 extract_corpus.py <domain-corpus-dir>
 
-Reads <corpus-dir>/manifest.csv and <corpus-dir>/input-raw/, writes
-  <corpus-dir>/input/<system>/...      normalised files (the ONLY files the pipeline reads)
-  <corpus-dir>/index-manifest.csv      one row per normalised file: the SourceArtefact register
+Reads <domain-corpus-dir>/manifest.csv and input-raw/, writes
+  <domain-corpus-dir>/input/<system>/...  normalised files (the ONLY files the pipeline reads)
+  <domain-corpus-dir>/index-manifest.csv  one row per normalised file: the SourceArtefact register
                                        (artefact id, uri at the commit, revision, version, group,
                                        kind, coverage, supersedes, amends)
 Changes format only, never content. Held-out files are not touched.
@@ -87,25 +87,28 @@ def main(corpus):
         os.makedirs(out_dir, exist_ok=True)
         base, ext = os.path.splitext(os.path.basename(src))
         outs = []
-        if r["id"] == "OE-MAN-01":
+        transform = r.get("transform", "")
+        if transform == "split_openelis_manual_parts" or (not transform and r["id"] == "OE-MAN-01"):
             outs = split_manual(src, out_dir, r["id"])
-        elif ext in (".xhtml", ".html"):  # manual pages, wiki snapshots, FHIR page, OpenEMR schema pages
+        elif transform == "filter_liquibase_lab_tables" or (not transform and r["id"].startswith("OMRS-SCH-01")):
+            dest = os.path.join(out_dir, base + ".lab-tables.xml")
+            n = filter_liquibase(src, dest)
+            outs = [(dest, f"liquibase-filter:{n} changeSets")]
+        elif transform == "convert_html_to_markdown" or (not transform and ext in (".xhtml", ".html")):
             dest = os.path.join(out_dir, base + ".md")
             # Generated schema pages (OpenEMR's SchemaSpy export) are mostly layout markup:
             # drop raw HTML so only the table content remains (column, type, size, default, comment).
             target = "gfm-raw_html" if r["id"].startswith("OEMR-SCH") else "gfm"
             subprocess.run(["pandoc", "-f", "html", "-t", target, "--wrap=none", src, "-o", dest], check=True)
             outs = [(dest, f"pandoc:html->{target}")]
-        elif r["id"].startswith("OMRS-SCH-01"):
-            dest = os.path.join(out_dir, base + ".lab-tables.xml")
-            n = filter_liquibase(src, dest)
-            outs = [(dest, f"liquibase-filter:{n} changeSets")]
-        else:  # .md .mdx .yml .ts .json .sql .php : copy unchanged (mdx is read as Markdown;
-               # OpenEMR's PHP help files keep their text inside xlt() calls, which a converter would drop)
-            dest = os.path.join(out_dir, base + (".md" if ext == ".mdx" else ext))
+        elif transform in ("copy", "copy_as_markdown") or not transform:  # source artefact copied unchanged
+            # .mdx is read as Markdown; OpenEMR PHP help text remains inside xlt() calls.
+            dest = os.path.join(out_dir, base + (".md" if ext == ".mdx" or transform == "copy_as_markdown" else ext))
             with open(src, "rb") as a, open(dest, "wb") as b:
                 b.write(a.read())
             outs = [(dest, "copy")]
+        else:
+            sys.exit(f"Unsupported transform {transform!r} for {r['id']}")
         split = len(outs) > 1
         for dest, how in outs:
             aid = os.path.splitext(os.path.basename(dest))[0] if split else r["id"]
