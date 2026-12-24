@@ -19,7 +19,8 @@ Each GitHub release of this repository is intended to be archived on Zenodo with
 
 ```
 tools/          scripts that build and check the corpus
-docs/           RUNBOOK.md (selection and preparation), SELECTION_LOG.md (every decision), BUILD_PHASES.md
+docs/           RUNBOOK.md (selection and preparation), SELECTION_LOG.md (decision history),
+                BUILD_PHASES.md, selection/ (per-corpus inclusion and exclusion rationale)
 corpus/
   manifest.csv          every file: upstream repository, pinned commit, sha256, licence, citation fields
   index-manifest.csv    every file the pipeline may read, with its citation fields

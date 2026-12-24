@@ -6,7 +6,8 @@ Usage:
                              <uri> <revision> [describes-version] [notes]
 
   <file>       must already sit in the folder for its role (see DEST below), under <system>/
-  role         input | heldout | eval-input | eval-heldout   (eval-*: evaluation corpus, closed until promotion)
+  role         input | input-meta | heldout | eval-input | eval-heldout
+               (eval-*: evaluation corpus, closed until promotion)
   coverage     system | crossCutting | normative
   uri          where a reader can open the original (page URL, package URL)
   revision     the exact copy: Confluence page version, package version, image tag or digest
@@ -16,7 +17,7 @@ Appends one row to manifest.csv. Then re-run extract_corpus.py and check_corpus.
 import csv, datetime, hashlib, os, sys
 
 COVERAGE = {"system", "crossCutting", "normative"}
-DEST = {"input": "input-raw", "heldout": "heldout",
+DEST = {"input": "input-raw", "input-meta": "input-meta", "heldout": "heldout",
         "eval-input": os.path.join("heldout", "evaluation", "input-raw"),
         "eval-heldout": os.path.join("heldout", "evaluation", "heldout")}
 

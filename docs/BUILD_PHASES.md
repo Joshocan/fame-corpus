@@ -24,9 +24,9 @@ The fetch writes held-out material under `corpus/heldout/`, which is ignored by 
 
 ## Phase 4 — Add manually retrieved public inputs
 
-Follow `docs/RUNBOOK.md` for the 15-file FHIR R4 slice, the three OpenMRS input wiki snapshots, and the OpenELIS 3.3.0 lab-table schema dump. Register each file with `register_manual.py`, record source revision and licence, and inspect the dumped table list against the selected lab-loop tables.
+Follow `docs/RUNBOOK.md` for the 15-file FHIR R4 slice, the three OpenMRS input wiki snapshots, and the full OpenELIS 3.3.0 schema-only dump. Use `docs/selection/` to document why each artefact is included and which alternatives were excluded, deferred, or remain undecided. Register each file with `register_manual.py`, record source revision and licence, and identify the lab-loop tables within the retained full schema.
 
-Wiki snapshots and other held-out pages in the runbook belong in the private repository and can wait. The FHIR, input wiki and database steps were marked not tested in the source runbook, so inspect their outputs and metadata locally.
+Wiki snapshots and other held-out pages in the runbook belong in the private repository and can wait. All 15 shared FHIR files and the three public OpenMRS wiki input pages are collected and registered. The full OpenELIS 3.3.0 schema dump is now present at `corpus/input-raw/openelis/OE-SCH-02__clinlims-schema.sql`; it still needs a manifest entry. The OpenMRS wiki licence fields remain `CHECK` until verified.
 
 **Ready when:** each included public source has a registered ID, source URI, revision, role, kind, coverage, and resolved licence.
 

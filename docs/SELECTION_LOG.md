@@ -29,3 +29,6 @@ Every decision about which artefacts enter the corpus, how they are classified, 
 | 2026-12-22 | OpenEMR schema pages converted without layout markup; PHP help files copied unchanged | OEMR-SCH-01 to 07, OEMR-MAN-01, 02 | Keeps every column and all help text (R2) |
 | 2026-12-22 | Bahmni OpenElis licence recorded as AGPL-3.0-or-later | BAH-HO-01 | Read from its licence file |
 | | OpenEMR OpenAPI file: whole or lab paths only: *to decide at promotion* | OEMR-API-03 | |
+| 2026-12-23 | Captured three public OpenMRS wiki pages as input snapshots; stored Confluence API responses as curator metadata with the page revisions and timestamps | OMRS-MAN-W01, OMRS-REQ-W01, OMRS-REQ-W02 and OMRS-META-* | The user guide and two requirements pages cover order entry and lab workflow requirements; metadata preserves page status/version for review |
+| 2026-12-23 | Added the FHIR R4 workflow communications page to the shared slice | SHR-FHIR-15 | Supplies narrative workflow context for ServiceRequest and Task states, including a blood-test example |
+| 2026-12-24 | Retain the complete OpenELIS 3.3.0 `clinlims` schema-only dump as one source artefact; identify lab-loop tables during analysis | OE-SCH-02 | Preserves structural context and avoids an arbitrary table cutoff; dump contains no clinical row data |

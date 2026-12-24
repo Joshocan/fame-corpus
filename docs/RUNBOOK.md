@@ -4,7 +4,7 @@ Runbook for getting the two-system corpus ready for the first pipeline run.
 
 Repository setup, the current versions of the scripts and the sealed evaluation corpus (OpenEMR) are covered in `FAME-Corpus-Repository-Guide.md` (22 December 2026). Its scripts supersede those in Appendix A of this runbook.
 
-Prepared 18 December 2026; links and citation fields added 21 December 2026. Every GitHub path and version pin below was checked, and the scripts in Appendix A were run end to end against the live repositories on 21 December 2026 (fetch, normalise, check, corpus model: all passed). Three steps need hosts that could not be reached from the test environment (hl7.org, the Atlassian wikis, Docker Hub). Those steps are marked **not tested here**; run them on your own machine and check the output.
+Prepared 18 December 2026; links and citation fields added 21 December 2026. Every GitHub path and version pin below was checked, and the scripts in Appendix A were run end to end against the live repositories on 21 December 2026 (fetch, normalise, check, corpus model: all passed). **Workspace update, 24 December 2026:** the pinned GitHub fetch, the 14-file FHIR package slice and workflow page, the three public OpenMRS wiki input snapshots, and the full OpenELIS 3.3.0 `clinlims` schema-only dump are present. The schema dump still needs a manifest entry. The OpenMRS wiki licence fields remain `CHECK`; held-out wiki snapshots are deferred.
 
 ---
 
@@ -190,7 +190,7 @@ Without these, OpenMRS has no requirements at all.
 
 | ID | Kind | What |
 |---|---|---|
-| OE-SCH-02 | schema | `pg_dump --schema-only` of the lab tables from a running OpenELIS 3.3.0 |
+| OE-SCH-02 | schema | Full `pg_dump --schema-only` of the `clinlims` schema from a running OpenELIS 3.3.0 |
 
 OpenELIS has no single schema file: its schema is spread over about 670 Liquibase change files.
 
@@ -270,7 +270,7 @@ This does a shallow, blob-filtered, sparse fetch of each repository at its pin, 
 
 The script stops with `MISSING:` if any path no longer exists at its pin. Rerunning it gives the same files and hashes, and keeps any rows you registered by hand in Steps 2 to 4 (the file count then includes them).
 
-### Step 2. Fetch the FHIR R4 slice (not tested here)
+### Step 2. Fetch the FHIR R4 slice (registered in this workspace)
 
 ```bash
 mkdir -p corpus/input-raw/shared/fhir-r4 /tmp/r4 && cd /tmp/r4
@@ -302,47 +302,48 @@ Then set the `licence` column of these rows to `CC0-1.0` in `manifest.csv`.
 
 The StructureDefinitions are large because each one carries the full element list and an HTML narrative. Chunk them per element (Step 9) and skip the `text` narrative when indexing.
 
-### Step 3. Snapshot the wiki pages (not tested here)
+### Step 3. Snapshot the wiki pages (three public input pages fetched; held-out pages pending)
 
 Confluence Cloud serves public pages through its REST API. For each page in 5.4 (input) and 5.6 (held out):
 
 ```bash
-snap() {  # site  page-id  destination-file
-  curl -s "https://$1/wiki/api/v2/pages/$2?body-format=storage" > "$3.json"
-  python3 - "$3" <<'EOF'
+snap() {  # site  page-id  destination-file  metadata-json-file
+  curl --fail --location --silent --show-error \
+    "https://$1/wiki/api/v2/pages/$2?body-format=storage" --output "$4"
+  python3 - "$3" "$4" <<'EOF'
 import json, sys
 out = sys.argv[1]
-d = json.load(open(out + ".json"))
+d = json.load(open(sys.argv[2], encoding="utf-8"))
 open(out, "w", encoding="utf-8").write("<h1>" + d["title"] + "</h1>\n" + d["body"]["storage"]["value"])
 print(d["title"], "| version", d["version"]["number"], "|", d["version"]["createdAt"])
 EOF
 }
 
-mkdir -p corpus/input-raw/openmrs corpus/heldout/openmrs corpus/heldout/openelis corpus/heldout/bahmni
-snap openmrs.atlassian.net 26936830  corpus/input-raw/openmrs/OMRS-MAN-W01__26936830.html
-snap openmrs.atlassian.net 26938220  corpus/input-raw/openmrs/OMRS-REQ-W01__26938220.html
-snap openmrs.atlassian.net 735772680 corpus/input-raw/openmrs/OMRS-REQ-W02__735772680.html
-snap openmrs.atlassian.net 587038729 corpus/heldout/openmrs/OMRS-HO-W01__587038729.html
-snap openmrs.atlassian.net 26937569  corpus/heldout/openmrs/OMRS-HO-W02__26937569.html
-snap openmrs.atlassian.net 26937659  corpus/heldout/openmrs/OMRS-HO-W03__26937659.html
-snap uwdigi.atlassian.net  239992838 corpus/heldout/openelis/OE-HO-W01__239992838.html
-snap uwdigi.atlassian.net  682852353 corpus/heldout/openelis/OE-HO-W02__682852353.html
+mkdir -p corpus/input-raw/openmrs corpus/input-meta/openmrs corpus/heldout/openmrs corpus/heldout/openelis corpus/heldout/bahmni
+snap openmrs.atlassian.net 26936830  corpus/input-raw/openmrs/OMRS-MAN-W01__26936830.html corpus/input-meta/openmrs/OMRS-META-W01__26936830.json
+snap openmrs.atlassian.net 26938220  corpus/input-raw/openmrs/OMRS-REQ-W01__26938220.html corpus/input-meta/openmrs/OMRS-META-REQ-W01__26938220.json
+snap openmrs.atlassian.net 735772680 corpus/input-raw/openmrs/OMRS-REQ-W02__735772680.html corpus/input-meta/openmrs/OMRS-META-REQ-W02__735772680.json
+snap openmrs.atlassian.net 587038729 corpus/heldout/openmrs/OMRS-HO-W01__587038729.html corpus/heldout/openmrs/OMRS-HO-META-W01__587038729.json
+snap openmrs.atlassian.net 26937569  corpus/heldout/openmrs/OMRS-HO-W02__26937569.html corpus/heldout/openmrs/OMRS-HO-META-W02__26937569.json
+snap openmrs.atlassian.net 26937659  corpus/heldout/openmrs/OMRS-HO-W03__26937659.html corpus/heldout/openmrs/OMRS-HO-META-W03__26937659.json
+snap uwdigi.atlassian.net  239992838 corpus/heldout/openelis/OE-HO-W01__239992838.html corpus/heldout/openelis/OE-HO-META-W01__239992838.json
+snap uwdigi.atlassian.net  682852353 corpus/heldout/openelis/OE-HO-W02__682852353.html corpus/heldout/openelis/OE-HO-META-W02__682852353.json
 # Bahmni: open the two short links in a browser, read the page id from the address bar, then snap.
 ```
 
-Register each file, with the page link as `uri` and the printed version number as `revision`. Leave `describes-version` empty unless the page states which release it describes. Examples, one input page and one held-out page:
+Register each HTML snapshot with the page link as `uri` and the printed version number as `revision`. Register the three public API JSON sidecars with role `input-meta`, kind `-`, and coverage `system`; keep them under `input-meta/openmrs/` so they do not appear as unlisted files under `input-raw/`. Leave `describes-version` empty unless the page states which release it describes. Example registrations:
 
 ```bash
-python3 corpus-tools/register_manual.py corpus OMRS-MAN-W01 openmrs input manual system \
+python3 tools/register_manual.py corpus OMRS-MAN-W01 openmrs input manual system \
   corpus/input-raw/openmrs/OMRS-MAN-W01__26936830.html \
   https://openmrs.atlassian.net/wiki/spaces/projects/pages/26936830 "Confluence v<N>" "" "user guide"
 
-python3 corpus-tools/register_manual.py corpus OMRS-HO-W01 openmrs heldout manual crossCutting \
-  corpus/heldout/openmrs/OMRS-HO-W01__587038729.html \
-  https://openmrs.atlassian.net/wiki/spaces/docs/pages/587038729 "Confluence v<N>" "" "integration note"
+python3 tools/register_manual.py corpus OMRS-META-W01 openmrs input-meta - system \
+  corpus/input-meta/openmrs/OMRS-META-W01__26936830.json \
+  https://openmrs.atlassian.net/wiki/spaces/projects/pages/26936830 "Confluence v<N>" "" "API response metadata for OMRS-MAN-W01"
 ```
 
-The script refuses an input artefact with coverage `crossCutting` (R1). Keep the `.json` files next to the snapshots: they record the version and date. In `manifest.csv`, set `source_group` to `DUP-01` for `OE-HO-W01`, because it is near-identical to `OE-HO-01`.
+The current registration script accepts `input-meta`; the older script in this runbook's Appendix A is superseded by the repository guide. The script refuses an input artefact with coverage `crossCutting` (R1). For the held-out pages, keep their metadata JSON inside the held-out repository. In `manifest.csv`, set `source_group` to `DUP-01` for `OE-HO-W01`, because it is near-identical to `OE-HO-01`.
 
 If the API refuses anonymous access, save each page from the browser (File, then Save Page As, HTML only) and note the version shown in the page history. Menus and footers saved with the page are format residue and may be removed (R2).
 
@@ -352,7 +353,7 @@ Licences: the Bahmni documentation is CC BY-SA 4.0. Check the OpenMRS and UW DIG
 
 1. Check out the 3.3.0 tag of `DIGI-UW/OpenELIS-Global-2`. Its `docker-compose.yml` refers to `:develop` images. Replace those tags with `3.3.0` if Docker Hub has them. Otherwise build the images from the tag with `build.docker-compose.yml`. Running `develop` images would give you a schema newer than the pin.
 2. Start the stack with `docker compose up -d` and wait until the database container `openelisglobal-database` is healthy.
-3. List the tables, then dump only those in scope. The database and schema are both called `clinlims`; the password below is the compose default.
+3. List the tables, then dump the full schema. Retain the complete dump as the source artefact; document which tables support the lab-loop analysis separately. This avoids an arbitrary boundary in the source snapshot. The database and schema are both called `clinlims`; the password below is the compose default.
 
 ```bash
 docker exec -e PGPASSWORD=clinlims openelisglobal-database \
@@ -360,15 +361,13 @@ docker exec -e PGPASSWORD=clinlims openelisglobal-database \
 
 docker exec -e PGPASSWORD=clinlims openelisglobal-database \
   pg_dump -U clinlims -d clinlims --schema-only --no-owner --no-privileges \
-  -t clinlims.electronic_order -t clinlims.sample -t clinlims.sample_item -t clinlims.sample_human \
-  -t clinlims.sample_requester -t clinlims.analysis -t clinlims.result -t clinlims.test \
-  -t clinlims.test_result -t clinlims.type_of_sample -t clinlims.panel -t clinlims.patient \
-  > corpus/input-raw/openelis/OE-SCH-02__clinlims-lab-tables.sql
+  -n clinlims \
+  > corpus/input-raw/openelis/OE-SCH-02__clinlims-schema.sql
 
 python3 corpus-tools/register_manual.py corpus OE-SCH-02 openelis input schema system \
-  corpus/input-raw/openelis/OE-SCH-02__clinlims-lab-tables.sql \
+  corpus/input-raw/openelis/OE-SCH-02__clinlims-schema.sql \
   "https://github.com/DIGI-UW/OpenELIS-Global-2/tree/3.3.0" "<image tag or digest>" "OpenELIS 3.3.0" \
-  "pg_dump schema-only, lab tables"
+  "pg_dump schema-only, full clinlims schema"
 ```
 
 The table list was chosen for the lab loop. Check it against `/tmp/oe-tables.txt` and record any change in the selection log.
@@ -512,7 +511,8 @@ Check after indexing: the number of indexed source files equals the number of ro
 - [ ] Step 1 output: 138 files, no `MISSING`.
 - [ ] FHIR slice registered: 15 rows, licence CC0-1.0.
 - [ ] Wiki pages registered: 3 input, 7 held out, each with its Confluence version as `revision`.
-- [ ] OpenELIS schema dump registered, table list checked.
+- [ ] Register the full OpenELIS schema dump in the manifest and identify the lab-loop tables within it.
+- [ ] Resolve the licences for the three OpenMRS wiki snapshots (currently `CHECK`).
 - [ ] `check_corpus.py` passes (checks 1 to 3 and 5); every row in `partner-mentions.csv` has a decision.
 - [ ] `SUPERSEDES` and `AMENDS` in `extract_corpus.py` match the selection log.
 - [ ] Both corpus files generated, loaded with your Ecore, and every root validated.
