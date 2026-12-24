@@ -2,12 +2,13 @@
 """Write the artefact corpus as EMF XMI: one ArtefactCorpus with one SourceArtefact per artefact.
 
 Usage:
-  python3 make_corpus_xmi.py <corpus-dir> --nsuri <your core nsURI> [--prefix fame] [--name corpus-poc-v1]
+  python3 make_corpus_xmi.py <corpus-dir> --nsuri <your core nsURI> [--prefix fame] [--name corpus-poc-v1] [--input-only]
 
 Writes
   <corpus-dir>/<name>.xmi           input artefacts (from index-manifest.csv): what system models cite
   <corpus-dir>/heldout/<name>-heldout.xmi   held-out artefacts (from manifest.csv), written into the closed
                                             repository: cited only by the reference set
+  --input-only                       skip held-out XMI generation (for a public-repository-only build)
 Class, reference and attribute names follow the core metamodel figure:
   ArtefactCorpus(id, version) --artefacts--> SourceArtefact(id, uri, describesVersion, revision,
   sourceGroup, kind, coverage, supersedes, amends). Rename below if your Ecore differs.
@@ -48,10 +49,14 @@ def main():
     ap.add_argument("--nsuri", required=True, help="nsURI of your core metamodel package")
     ap.add_argument("--prefix", default="fame")
     ap.add_argument("--name", default="corpus-poc-v1")
+    ap.add_argument("--input-only", action="store_true", help="write only the public input corpus XMI")
     a = ap.parse_args()
 
     idx = list(csv.DictReader(open(os.path.join(a.corpus, "index-manifest.csv"), encoding="utf-8")))
     write(os.path.join(a.corpus, a.name + ".xmi"), a.nsuri, a.prefix, a.name, a.name, idx)
+
+    if a.input_only:
+        return
 
     held = []
     for r in csv.DictReader(open(os.path.join(a.corpus, "manifest.csv"), encoding="utf-8")):
