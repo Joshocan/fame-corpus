@@ -19,6 +19,7 @@ Each GitHub release of this repository is intended to be archived on Zenodo with
 
 ```
 tools/          scripts that build and check the corpus
+metamodel/      core.ecore used to validate the public corpus XMI
 docs/           RUNBOOK.md (selection and preparation), SELECTION_LOG.md (decision history),
                 BUILD_PHASES.md, selection/ (per-corpus inclusion and exclusion rationale)
 corpus/
@@ -41,7 +42,8 @@ pip install -r tools/requirements.txt            # and install pandoc
 python3 tools/fetch_corpus.py corpus             # fetch at the pinned commits
 python3 tools/extract_corpus.py corpus           # normalise and write the citation register
 python3 tools/check_corpus.py corpus             # leakage, integrity and citation checks
-python3 tools/make_corpus_xmi.py corpus --nsuri <core metamodel nsURI>
+python3 tools/make_corpus_xmi.py corpus --nsuri 'http://fame/core/2.0' --prefix famecore --input-only
+python3 tools/validate_corpus_xmi.py corpus --ecore metamodel/core.ecore
 python3 tools/make_notice.py corpus NOTICE.md
 ```
 

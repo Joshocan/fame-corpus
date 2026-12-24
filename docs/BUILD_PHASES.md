@@ -40,11 +40,11 @@ Run `check_corpus.py`. Decide every partner-system mention, label versions and p
 
 ## Phase 6 — Generate and validate the corpus model
 
-Get the core metamodel `nsURI`, generate `corpus-poc-v1.xmi`, and validate the generated corpus root in EMF with the project Ecore. Also validate the held-out corpus root once the private repository is available; its `sourceCode` kind requires the evaluation-only metamodel extension.
+Use `metamodel/core.ecore` and its `nsURI` (`http://fame/core/2.0`) to generate `corpus-poc-v1.xmi` from `index-manifest.csv`. Validate the root and every `SourceArtefact` against that Ecore. Generate and validate held-out XMI only when the private repository work resumes; its `sourceCode` kind requires the evaluation-only metamodel extension.
 
 Spot-check citations and locators against both the upstream sources and normalized files, using headings, Liquibase changeSet IDs, JSON pointers, or line ranges only for unchanged content as specified by R6.
 
-**Ready when:** the input corpus model loads with the project metamodel, all corpus invariants validate, and locator spot checks resolve correctly.
+**Ready when:** the input corpus model loads with the project metamodel, all artefact IDs and version links match `index-manifest.csv`, and locator spot checks resolve correctly. The input XMI has been generated and structurally validated; locator spot checks remain to be done alongside correspondence work.
 
 ## Phase 7 — Build and inspect the FAME retrieval index
 

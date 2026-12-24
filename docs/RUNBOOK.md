@@ -430,28 +430,30 @@ On the GitHub part, check 4 found no mentions. The wiki snapshots are where hits
 3. Decide the two scope flags: the O3 Lab App (`OMRS-WF-01`, `OMRS-SCH-04`) and the optional config schemas (`OMRS-SCH-02` to `04`). To drop one, remove its row from the `ARTEFACTS` list in `tools/fetch_corpus.py` and run Steps 1, 5 and 6 again.
 4. Write every decision into `SELECTION_LOG.md` (template in Appendix B).
 
-### Step 8. Generate the artefact corpus model
+### Step 8. Generate and validate the public artefact corpus model
 
 ```bash
-python3 corpus-tools/make_corpus_xmi.py corpus --nsuri <nsURI of your core metamodel>
+python3 tools/make_corpus_xmi.py corpus \
+  --nsuri 'http://fame/core/2.0' --prefix famecore --input-only
+python3 tools/validate_corpus_xmi.py corpus --ecore metamodel/core.ecore
 ```
 
-This writes two EMF files:
+The first command writes the public input model:
 
 | File | Contents | Cited by |
 |---|---|---|
 | `corpus-poc-v1.xmi` | One `ArtefactCorpus` with one `SourceArtefact` per row of `index-manifest.csv` | System models (and correspondences) |
-| `corpus-poc-v1-heldout.xmi` | The same for every held-out file | The reference set only |
 
-Keeping them in separate files keeps the hold-out visible in the models themselves. A model element cites an artefact by its id, for example `<evidence href="corpus-poc-v1.xmi#OE-MAN-07"/>`. For that to work, `SourceArtefact.id` must be the ID attribute in your Ecore.
+The model is a provenance register, not the source content. A model element cites an artefact by its id, for example `<evidence href="corpus-poc-v1.xmi#OE-MAN-07"/>`. For that to work, `SourceArtefact.id` must be the ID attribute in your Ecore. The `--input-only` flag leaves held-out XMI generation for the private-repository stage.
 
-Then:
+The validator loads the XMI with the Ecore and checks the root type, artefact count and IDs, required metadata, enum values, and resolved `supersedes`/`amends` references against `index-manifest.csv`.
 
-1. Load both files in EMF and validate **every root**, not only the system models. The validator checks only what it can reach, so the corpus invariants (unique ids, version links staying inside the corpus, amendment groups, no cycles) run only when you validate the corpus roots themselves.
-2. The held-out file uses the kind `sourceCode`. It loads only after you add the evaluation-only literals to ArtefactKind (Section 3).
-3. If your Ecore names differ from the figure (`ArtefactCorpus`, `artefacts`, `SourceArtefact` and its attributes), change the names at the top of the script.
+Then, during correspondence work:
 
-The generated files were checked by loading them with pyecore against an Ecore written to match your figure. For the GitHub part, 38 input and 102 held-out artefacts loaded, and the three version links (one `supersedes`, two `amends`) resolved by id. They have not yet been loaded with your own Ecore.
+1. Spot-check citations and locators against upstream and normalized artefacts.
+2. Generate the held-out XMI only after the private repository is available. It uses kind `sourceCode`, which needs the evaluation-only literal in an evaluation extension to `ArtefactKind`.
+
+The current input XMI was loaded with PyEcore 0.15.2 against the supplied core Ecore: 57 artefacts loaded, and all IDs, enum values, metadata, and version references matched `index-manifest.csv`.
 
 ### Step 9. Chunk and index (pipeline side)
 
