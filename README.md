@@ -66,7 +66,7 @@ Held-out artefacts, the evaluation corpus and the reference correspondences are 
 
 ## Licences
 
-Tools and documentation written for this repository: MIT (see `LICENSE`). Third-party files keep their own licences (MPL-2.0 for OpenMRS and OpenELIS; others as listed in `NOTICE.md`, with full texts in `corpus/licences/`).
+Tools and documentation written for this repository: MIT (see `LICENSE`). Third-party files keep their source licences: OpenMRS software and OpenELIS source artefacts use MPL-2.0; the three original OpenMRS wiki pages and their API sidecars use CC-BY-4.0 under the community policy; other files retain the licences recorded in `corpus/manifest.csv` and `corpus/licences/`.
 
 ## Contact
 

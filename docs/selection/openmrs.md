@@ -35,6 +35,8 @@ The three schema files share source group `OMRS-SCH`; 01b and 01c amend 01. They
 
 The three `OMRS-META-*` manifest rows point to API response JSON sidecars in `corpus/input-meta/openmrs/`. They preserve page title, current status, version number, and version creation time for curation; they are not indexed inputs.
 
+The three wiki snapshots and their API response sidecars are recorded as `CC-BY-4.0`. OpenMRS's [Copyright and DMCA Policy](https://openmrs.atlassian.net/wiki/spaces/docs/pages/26260029) makes original material posted to OpenMRS-operated websites available under CC BY 4.0 unless otherwise noted, and says specifically identified third-party material may require separate permission. The captured page bodies have no explicit alternate licence notice; the snapshots include references to attachments, but the attachment files themselves are not in this corpus.
+
 ## Pending scope decisions
 
 | ID | Source file | Decision still needed |

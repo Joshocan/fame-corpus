@@ -29,7 +29,7 @@ The exact repository paths, pins, revisions, and hashes are in the manifest. `OE
 
 | ID | Source | Decision and rationale |
 |---|---|---|
-| OE-SCH-02 | Full schema-only dump from a running OpenELIS Global 3.3.0 database | Collected to retain the complete structural context and avoid an arbitrary table boundary in the source artefact. The schema is distributed across roughly 670 Liquibase change files, so one reproducible database snapshot is practical to inspect and cite. The analysis can identify the lab-loop tables while keeping the full dump intact. The dump contains schema definitions only, not clinical row data. |
+| OE-SCH-02 | Full schema-only dump from a running OpenELIS Global 3.3.0 database | Collected to retain the complete structural context and avoid an arbitrary table boundary in the source artefact. The schema is distributed across roughly 670 Liquibase change files, so one reproducible database snapshot is practical to inspect and cite. The analysis can identify the lab-loop tables while keeping the full dump intact. The dump contains schema definitions only, not clinical row data. Registered against database image `itechuw/openelis-global-2-database:3.3.0` and its recorded digest; licence follows the OpenELIS 3.3.0 repository's MPL-2.0 licence. |
 
 ## Explicitly excluded candidates
 

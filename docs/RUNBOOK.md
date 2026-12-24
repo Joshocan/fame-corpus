@@ -4,7 +4,7 @@ Runbook for getting the two-system corpus ready for the first pipeline run.
 
 Repository setup, the current versions of the scripts and the sealed evaluation corpus (OpenEMR) are covered in `FAME-Corpus-Repository-Guide.md` (22 December 2026). Its scripts supersede those in Appendix A of this runbook.
 
-Prepared 18 December 2026; links and citation fields added 21 December 2026. Every GitHub path and version pin below was checked, and the scripts in Appendix A were run end to end against the live repositories on 21 December 2026 (fetch, normalise, check, corpus model: all passed). **Workspace update, 24 December 2026:** the pinned GitHub fetch, the 14-file FHIR package slice and workflow page, the three public OpenMRS wiki input snapshots, and the full OpenELIS 3.3.0 `clinlims` schema-only dump are present. The schema dump still needs a manifest entry. The OpenMRS wiki licence fields remain `CHECK`; held-out wiki snapshots are deferred.
+Prepared 18 December 2026; links and citation fields added 21 December 2026. Every GitHub path and version pin below was checked, and the scripts in Appendix A were run end to end against the live repositories on 21 December 2026 (fetch, normalise, check, corpus model: all passed). **Workspace update, 24 December 2026:** the pinned GitHub fetch, the 14-file FHIR package slice and workflow page, the three public OpenMRS wiki input snapshots and their API sidecars, and the full OpenELIS 3.3.0 `clinlims` schema-only dump are present and registered. OpenMRS wiki and sidecar licences are recorded as CC-BY-4.0 under the policy for original OpenMRS website content; the captured page bodies show no alternate licence notice, and referenced attachments are not included. The OpenELIS schema is recorded as MPL-2.0 and linked to the database image digest. Held-out wiki snapshots are deferred.
 
 ---
 
@@ -347,7 +347,7 @@ The current registration script accepts `input-meta`; the older script in this r
 
 If the API refuses anonymous access, save each page from the browser (File, then Save Page As, HTML only) and note the version shown in the page history. Menus and footers saved with the page are format residue and may be removed (R2).
 
-Licences: the Bahmni documentation is CC BY-SA 4.0. Check the OpenMRS and UW DIGI wiki licences before you archive anything.
+Licences: the Bahmni documentation is CC BY-SA 4.0. Original OpenMRS wiki content is CC-BY-4.0 under the [OpenMRS Copyright and DMCA Policy](https://openmrs.atlassian.net/wiki/spaces/docs/pages/26260029), unless a page notes a third-party exception. Check the UW DIGI wiki licences before archiving those pages.
 
 ### Step 4. Dump the OpenELIS database schema (not tested here)
 
@@ -366,16 +366,17 @@ docker exec -e PGPASSWORD=clinlims openelisglobal-database \
 
 python3 corpus-tools/register_manual.py corpus OE-SCH-02 openelis input schema system \
   corpus/input-raw/openelis/OE-SCH-02__clinlims-schema.sql \
-  "https://github.com/DIGI-UW/OpenELIS-Global-2/tree/3.3.0" "<image tag or digest>" "OpenELIS 3.3.0" \
+  "https://hub.docker.com/r/itechuw/openelis-global-2-database/tags?name=3.3.0" \
+  "3.3.0; sha256:4a85cb299cfaa769657b91b7a629f49e9987f65f7ffd702582e28bdcfbdc906e" "OpenELIS Global 3.3.0" \
   "pg_dump schema-only, full clinlims schema"
 ```
 
-The table list was chosen for the lab loop. Check it against `/tmp/oe-tables.txt` and record any change in the selection log.
+The complete schema remains the source artefact. Use `/tmp/oe-tables.txt` to identify and record which tables are relevant to the lab loop; do not remove unrelated schema objects from the retained dump.
 
 ### Step 5. Normalise
 
 ```bash
-python3 corpus-tools/extract_corpus.py corpus
+python3 tools/extract_corpus.py corpus
 ```
 
 Run it again after every Step 2 to 4 registration. What it does, by file type:
@@ -407,7 +408,7 @@ openmrs    21 files  ~28,548 words
 ### Step 6. Check for leaks and integrity
 
 ```bash
-python3 corpus-tools/check_corpus.py corpus
+python3 tools/check_corpus.py corpus
 ```
 
 | Check | Fails the run when |
@@ -424,9 +425,9 @@ On the GitHub part, check 4 found no mentions. The wiki snapshots are where hits
 
 ### Step 7. Record status, versions and decisions
 
-1. In `manifest.csv`, fill in every `licence` still set to `CHECK`.
+1. Confirm that every included artefact has a resolved `licence` in `manifest.csv`.
 2. Put the release and status of each artefact in `notes`. Use Section 5.2 for the OpenELIS pages and the status line at the top of each page.
-3. Decide the two scope flags: the O3 Lab App (`OMRS-WF-01`, `OMRS-SCH-04`) and the optional config schemas (`OMRS-SCH-02` to `04`). To drop one, remove its row from the `ARTEFACTS` list in `fetch_corpus.py` and run Steps 1, 5 and 6 again.
+3. Decide the two scope flags: the O3 Lab App (`OMRS-WF-01`, `OMRS-SCH-04`) and the optional config schemas (`OMRS-SCH-02` to `04`). To drop one, remove its row from the `ARTEFACTS` list in `tools/fetch_corpus.py` and run Steps 1, 5 and 6 again.
 4. Write every decision into `SELECTION_LOG.md` (template in Appendix B).
 
 ### Step 8. Generate the artefact corpus model
@@ -511,8 +512,9 @@ Check after indexing: the number of indexed source files equals the number of ro
 - [ ] Step 1 output: 138 files, no `MISSING`.
 - [ ] FHIR slice registered: 15 rows, licence CC0-1.0.
 - [ ] Wiki pages registered: 3 input, 7 held out, each with its Confluence version as `revision`.
-- [ ] Register the full OpenELIS schema dump in the manifest and identify the lab-loop tables within it.
-- [ ] Resolve the licences for the three OpenMRS wiki snapshots (currently `CHECK`).
+- [x] Register the full OpenELIS schema dump with its image tag and digest.
+- [ ] Identify lab-loop-relevant tables for analysis without filtering the retained dump.
+- [x] Check the OpenMRS wiki page bodies for alternate licence notices; none found. Referenced attachments are not included.
 - [ ] `check_corpus.py` passes (checks 1 to 3 and 5); every row in `partner-mentions.csv` has a decision.
 - [ ] `SUPERSEDES` and `AMENDS` in `extract_corpus.py` match the selection log.
 - [ ] Both corpus files generated, loaded with your Ecore, and every root validated.

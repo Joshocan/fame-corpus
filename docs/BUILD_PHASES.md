@@ -24,17 +24,17 @@ The fetch writes held-out material under `corpus/heldout/`, which is ignored by 
 
 ## Phase 4 — Add manually retrieved public inputs
 
-Follow `docs/RUNBOOK.md` for the 15-file FHIR R4 slice, the three OpenMRS input wiki snapshots, and the full OpenELIS 3.3.0 schema-only dump. Use `docs/selection/` to document why each artefact is included and which alternatives were excluded, deferred, or remain undecided. Register each file with `register_manual.py`, record source revision and licence, and identify the lab-loop tables within the retained full schema.
+Follow `docs/RUNBOOK.md` for the 15-file FHIR R4 slice, the three OpenMRS input wiki snapshots, and the full OpenELIS 3.3.0 schema-only dump. Use `docs/selection/` to document why each artefact is included and which alternatives were excluded, deferred, or remain undecided. Register each file with `register_manual.py`, record its source revision and licence, and retain the complete OpenELIS schema dump.
 
-Wiki snapshots and other held-out pages in the runbook belong in the private repository and can wait. All 15 shared FHIR files and the three public OpenMRS wiki input pages are collected and registered. The full OpenELIS 3.3.0 schema dump is now present at `corpus/input-raw/openelis/OE-SCH-02__clinlims-schema.sql`; it still needs a manifest entry. The OpenMRS wiki licence fields remain `CHECK` until verified.
+Wiki snapshots and other held-out pages in the runbook belong in the private repository and can wait. All 15 shared FHIR files, the three public OpenMRS wiki input pages, and the full OpenELIS 3.3.0 schema dump are collected and registered. The OpenMRS wiki snapshots and their API sidecars are recorded as CC-BY-4.0 under OpenMRS's published policy for original website content; the captured page bodies show no alternate licence notice, and referenced attachments are not included. The OpenELIS schema is recorded as MPL-2.0 from the pinned 3.3.0 project licence.
 
-**Ready when:** each included public source has a registered ID, source URI, revision, role, kind, coverage, and resolved licence.
+**Ready when:** each included public source has a registered ID, source URI, revision, role, kind, coverage, and resolved licence. Phase 4 is complete in this workspace.
 
 ## Phase 5 — Normalize and validate the corpus
 
 Run extraction to produce `corpus/input/` and `corpus/index-manifest.csv`. The runbook specifies the allowed transformations: split selected OpenELIS manual parts, filter OpenMRS Liquibase changeSets to the chosen lab tables, convert HTML to Markdown, and copy other content unchanged.
 
-Run `check_corpus.py`. Decide every partner-system mention, fill any `CHECK` licence, label versions and page status, and update `docs/SELECTION_LOG.md`. Decide whether the O3 Lab App and optional configuration schemas are in scope. Keep version relations in the extraction script aligned with the selection log.
+Run `check_corpus.py`. Decide every partner-system mention, label versions and page status, and update `docs/SELECTION_LOG.md`. For the full OpenELIS schema, identify lab-loop-relevant tables for analysis without filtering the retained source dump. Decide whether the O3 Lab App and optional configuration schemas are in scope. Keep version relations in the extraction script aligned with the selection log.
 
 **Ready when:** checks 1–3 and 5 pass, every partner mention has a decision, no licence remains `CHECK`, and scope choices are logged.
 
