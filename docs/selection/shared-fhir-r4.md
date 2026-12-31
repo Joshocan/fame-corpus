@@ -36,6 +36,6 @@ Terminology catalogues such as LOINC, SNOMED CT, CIEL, and NLK are deferred. The
 
 ## Dependency and completeness review still required
 
-Before treating the slice as final, inspect the selected StructureDefinitions and their bindings/references for missing definitions needed by the experiment. In particular, decide whether additional status/value-set definitions (for example, a specimen status vocabulary) or other supporting definitions are required by the exact modeling task. If added or excluded, record the decision and reason here and in `docs/SELECTION_LOG.md` before retrieval or evaluation.
+Before treating the slice as final, inspect the selected StructureDefinitions and their bindings/references for missing definitions needed by the experiment. In particular, decide whether additional status/value-set definitions (for example, a specimen status vocabulary) or other supporting definitions are required by the exact modeling task. If added or excluded, record the decision and reason in this selection record before retrieval or evaluation.
 
 This slice was proposed to bound the first experiment; it should not be described as a complete FHIR R4 model or a complete dependency closure until that review is done.

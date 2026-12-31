@@ -386,5 +386,6 @@
     <eLiterals name="workflowDoc" value="4"/>
     <eLiterals name="profile" value="6"/>
     <eLiterals name="log" value="7"/>
+    <eLiterals name="terminology" value="8"/>
   </eClassifiers>
 </ecore:EPackage>

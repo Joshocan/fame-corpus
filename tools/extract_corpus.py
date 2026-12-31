@@ -94,11 +94,9 @@ def main(corpus):
             dest = os.path.join(out_dir, base + ".lab-tables.xml")
             n = filter_liquibase(src, dest)
             outs = [(dest, f"liquibase-filter:{n} changeSets")]
-        elif transform == "convert_html_to_markdown" or (not transform and ext in (".xhtml", ".html")):
+        elif transform in ("convert_html_to_markdown", "convert_html_to_markdown_raw_html") or (not transform and ext in (".xhtml", ".html")):
             dest = os.path.join(out_dir, base + ".md")
-            # Generated schema pages (OpenEMR's SchemaSpy export) are mostly layout markup:
-            # drop raw HTML so only the table content remains (column, type, size, default, comment).
-            target = "gfm-raw_html" if r["id"].startswith("OEMR-SCH") else "gfm"
+            target = "gfm-raw_html" if transform == "convert_html_to_markdown_raw_html" else "gfm"
             subprocess.run(["pandoc", "-f", "html", "-t", target, "--wrap=none", src, "-o", dest], check=True)
             outs = [(dest, f"pandoc:html->{target}")]
         elif transform in ("copy", "copy_as_markdown") or not transform:  # source artefact copied unchanged

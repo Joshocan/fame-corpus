@@ -17,5 +17,10 @@ The records cover the public development-corpus candidates and their explicit ex
 - [OpenMRS](openmrs.md)
 - [OpenELIS](openelis.md)
 - [Shared FHIR R4 slice](shared-fhir-r4.md)
+- [OpenMRS–OpenELIS correspondence scope](correspondence-openmrs-openelis.md)
+- [OpenMRS–OpenELIS correspondence source review](correspondence-source-review.md)
+- [OpenMRS–OpenELIS local catalogue capture](correspondence-catalogue-capture.md)
+- [OpenMRS–OpenELIS LOINC alignment](correspondence-loinc-alignment.md)
+- [OpenMRS–OpenELIS deployment baseline](correspondence-deployment-baseline.md)
 
 Held-out integration material and the later OpenEMR evaluation corpus are outside these public development-corpus records. They need separate private/evaluation selection records if and when that scope is opened.

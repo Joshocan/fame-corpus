@@ -20,7 +20,7 @@ Each GitHub release of this repository is intended to be archived on Zenodo with
 ```
 tools/          scripts that build and check the corpus
 metamodel/      core.ecore used to validate the public corpus XMI
-docs/           BUILD_PHASES.md and selection/ (public build and inclusion rationale)
+docs/           BUILD_PHASES.md, CORRESPONDENCE_EVIDENCE.md, selection/ (public build and evidence rationale)
 corpus/
   catalog/<domain>.yaml                 selected artefacts, pinned sources and build rules
   manifest.csv                          aggregate provenance register for public artefacts
